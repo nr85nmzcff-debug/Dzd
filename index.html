@@ -1,1 +1,889 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DZD SHOP</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090d0d;
+  --panel: #101716;
+  --panel2: #151e1c;
+  --sea: #719c91;
+  --sea-light: #a4c4b8;
+  --stone: #d6d1c5;
+  --muted: #818d87;
+  --line: rgba(164,196,184,.17);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--stone);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: .3px;
+}
+
+button, a { font: inherit; }
+
+button { cursor: pointer; }
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  animation: appear .5s ease;
+}
+
+.screen.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* INTRO */
+
+#intro {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 22px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(74,117,105,.13), transparent 55%),
+    var(--bg);
+}
+
+.intro-orbit {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(164,196,184,.12);
+  border-radius: 50%;
+  animation: rotate 35s linear infinite;
+}
+
+.intro-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 34px;
+  border: 1px solid rgba(164,196,184,.08);
+  border-radius: 50%;
+}
+
+.intro-orbit::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 50px;
+  right: 52px;
+  background: var(--sea);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(113,156,145,.7);
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* 3D OBJECT */
+.intro-3d-object {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 220px; /* Вытянутая коробка */
+  perspective: 1000px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.object-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotateObject 20s linear infinite;
+}
+
+.face {
+  position: absolute;
+  border: 2px solid var(--sea-light);
+  background: rgba(113,156,145,0.05);
+  box-shadow: inset 0 0 50px rgba(113,156,145,0.3), 0 0 20px rgba(164,196,184,0.2);
+  color: var(--sea-light);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 15px;
+  box-sizing: border-box;
+  text-shadow: 0 0 5px var(--sea);
+}
+
+/* Размеры граней */
+.front  { width: 160px; height: 220px; transform: rotateY(0deg) translateZ(80px); }
+.back   { width: 160px; height: 220px; transform: rotateY(180deg) translateZ(80px); }
+.right  { width: 100px; height: 220px; transform: rotateY(90deg) translateZ(130px); left: -30px; } /* Сдвиг для центровки */
+.left   { width: 100px; height: 220px; transform: rotateY(-90deg) translateZ(130px); left: -30px; }
+.top    { width: 160px; height: 100px; transform: rotateX(90deg) translateZ(60px); top: -10px; }
+.bottom { width: 160px; height: 100px; transform: rotateX(-90deg) translateZ(160px); top: -10px; }
+
+/* Тексты на гранях */
+.face-content {
+    font-size: 8px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.face-content h2 {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    margin: 5px 0 0;
+    color: var(--stone);
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--sea-light);
+}
+.face-content .mg {
+    margin-top: 15px;
+    font-size: 14px;
+    border: 1px solid var(--sea-light);
+    padding: 2px 8px;
+    border-radius: 2px;
+}
+.face-content .bottom-text {
+    margin-top: auto;
+    font-size: 6px;
+    opacity: 0.7;
+}
+
+/* Правильная сборка куба */
+@keyframes rotateObject {
+  0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+}
+
+.eyebrow {
+  color: var(--sea-light);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.logo {
+  font-family: 'Italiana', serif;
+  font-size: clamp(65px, 14vw, 112px);
+  font-weight: 400;
+  letter-spacing: 5px;
+  margin: 23px 0 5px;
+  color: #e4e0d5;
+}
+
+.logo-sub {
+  font-size: 10px;
+  letter-spacing: 7px;
+  color: var(--sea);
+}
+
+.disclaimer {
+  margin: 35px auto 28px;
+  padding: 20px;
+  max-width: 390px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.primary-btn {
+  border: 1px solid var(--sea);
+  color: var(--stone);
+  background: rgba(113,156,145,.08);
+  padding: 15px 48px;
+  letter-spacing: 4px;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: var(--sea);
+  color: #07100e;
+}
+
+/* COMMON */
+
+header {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-logo {
+  font-family: 'Italiana', serif;
+  font-size: 27px;
+  letter-spacing: 2px;
+  color: var(--stone);
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.content {
+  max-width: 1080px;
+  margin: auto;
+  padding: 85px 25px;
+}
+
+.section-label {
+  color: var(--sea);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: 'Italiana', serif;
+  font-weight: 400;
+}
+
+.page-title {
+  font-size: clamp(42px, 8vw, 65px);
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.back-btn {
+  background: none;
+  border: 0;
+  color: var(--sea-light);
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 0;
+  margin-bottom: 45px;
+}
+
+/* CATEGORY */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.category-card {
+  min-height: 240px;
+  padding: 30px;
+  background:
+    linear-gradient(145deg, rgba(113,156,145,.12), transparent 65%),
+    var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  border-color: var(--sea);
+  transform: translateY(-4px);
+}
+
+.category-number {
+  color: var(--sea);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.category-card h2 {
+  font-size: 35px;
+  margin: 0 0 10px;
+}
+
+.category-card p {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* PRODUCT CARD */
+
+.product-card {
+  width: 100%;
+  max-width: 340px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.product-card:hover {
+  border-color: var(--sea);
+  transform: translateY(-4px);
+}
+
+.product-thumb {
+  height: 260px;
+  background: var(--panel2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-placeholder {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.product-card-info {
+  padding: 23px;
+}
+
+.product-card-info h3 {
+  font-size: 27px;
+  margin: 0 0 10px;
+}
+
+.view-hint {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--sea-light);
+}
+
+/* PRODUCT DETAIL */
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.detail-image {
+  min-height: 390px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+}
+
+.detail-info h1 {
+  font-size: 48px;
+  margin: 15px 0 25px;
+}
+
+.detail-description {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+.detail-meta {
+  margin: 25px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 35px;
+}
+
+.meta-label {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.meta-value {
+  color: var(--stone);
+  font-size: 14px;
+}
+
+.buy-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 15px 30px;
+  border: 1px solid var(--sea);
+  background: var(--sea);
+  color: #08100e;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 3px;
+  transition: .3s;
+}
+
+.buy-btn:hover {
+  background: transparent;
+  color: var(--sea-light);
+}
+
+/* ABOUT + SUPPORT */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 65px 25px 30px;
+  background: #0c1110;
+}
+
+.footer-inner {
+  max-width: 1080px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+}
+
+.footer-block h2 {
+  font-size: 32px;
+  margin: 13px 0;
+}
+
+.footer-block p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 380px;
+}
+
+.support-link {
+  color: var(--sea-light);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.copyright {
+  max-width: 1080px;
+  margin: 55px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: #65716c;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 700px) {
+  header { padding: 0 22px; }
+  .content { padding: 60px 22px; }
+  .product-detail { grid-template-columns: 1fr; gap: 30px; }
+  .detail-image { min-height: 290px; }
+  .detail-image img { min-height: 290px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+
+<section id="intro" class="screen active">
+  <div class="intro-orbit"></div>
+  
+  <!-- 3D OBJECT С НАДПИСЯМИ -->
+  <div class="intro-3d-object">
+    <div class="object-3d">
+      <!-- Передняя грань -->
+      <div class="face front">
+        <div class="face-content">
+          <div>Balversa™</div>
+          <div>(erdafitinib) tablets</div>
+          <h2>5 mg</h2>
+          <div class="bottom-text">
+            Product of Switzerland<br>
+            Manufactured for:<br>
+            Janssen Products, LP<br>
+            Horsham, PA 19044<br>
+            © 2019 Janssen
+          </div>
+        </div>
+      </div>
+      <!-- Задняя грань -->
+      <div class="face back">
+        <div class="face-content" style="align-items: flex-end; text-align: right;">
+          <div>Balversa™</div>
+          <div>(erdafitinib) tablets</div>
+          <h2>5 mg</h2>
+        </div>
+      </div>
+      <!-- Правая грань -->
+      <div class="face right">
+        <div class="face-content">
+          <div>Rx Only</div>
+        </div>
+      </div>
+      <!-- Левая грань -->
+      <div class="face left">
+        <div class="face-content">
+          <div>Janssen</div>
+        </div>
+      </div>
+      <!-- Верхняя грань -->
+      <div class="face top">
+        <div class="face-content" style="align-items: center; text-align: center;">
+          <div>Balversa</div>
+        </div>
+      </div>
+      <!-- Нижняя грань -->
+      <div class="face bottom">
+        <div class="face-content" style="align-items: center; text-align: center;">
+          <div>5 mg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-content">
+    <div class="eyebrow">A curated collection</div>
+    <div class="logo">DZD</div>
+    <div class="logo-sub">S H O P</div>
+
+    <div class="disclaimer">
+      <strong>DISCLAIMER:</strong> Все препараты, представленные на данном сайте, предназначены исключительно для научных исследований (Research Use Only). Они не являются лекарственными средствами и не предназначены для диагностики, лечения или профилактики заболеваний. Администрация сайта не несет ответственности за любое использование данных веществ вне лабораторных условий.
+    </div>
+
+    <button class="primary-btn" onclick="showScreen('shop')">
+      SHOP
+    </button>
+  </div>
+</section>
+
+
+<!-- SHOP SCREEN -->
+
+<section id="shop" class="screen">
+
+  <header>
+    <div class="header-logo">DZD SHOP</div>
+    <div class="header-label">THE COLLECTION</div>
+  </header>
+
+  <main class="content">
+    <div class="section-label">01 / COLLECTION</div>
+    <h1 class="page-title">Discover.</h1>
+    <p class="subtitle">
+      A considered selection. Quality in every detail.
+    </p>
+
+    <div class="category-grid">
+      <div class="category-card" onclick="showScreen('category')">
+        <div class="category-number">CATEGORY 01</div>
+        <div>
+          <h2>Collection</h2>
+          <p>EXPLORE THE COLLECTION ↗</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-block">
+        <div class="section-label">ABOUT</div>
+        <h2>Our approach.</h2>
+        <p>
+          Мы предоставляем доступ к редким соединениям для исследовательских целей. Наш фокус — качество, конфиденциальность и надежная логистика.
+        </p>
+      </div>
+
+      <div class="footer-block">
+        <div class="section-label">SUPPORT</div>
+        <h2>Need assistance?</h2>
+        <p>
+          Our support team is available for questions and assistance.
+          Feel free to contact us.
+        </p>
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">
+          CONTACT SUPPORT ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 DZD SHOP — ALL RIGHTS RESERVED
+    </div>
+  </footer>
+</section>
+
+
+<!-- CATEGORY SCREEN -->
+
+<section id="category" class="screen">
+
+  <header>
+    <div class="header-logo">DZD SHOP</div>
+    <div class="header-label">CATEGORY 01</div>
+  </header>
+
+  <main class="content">
+    <button class="back-btn" onclick="showScreen('shop')">
+      ← BACK TO SHOP
+    </button>
+
+    <div class="section-label">THE COLLECTION</div>
+    <h1 class="page-title">
+      Collection
+    </h1>
+
+    <div class="category-grid">
+
+      <div class="product-card" onclick="showScreen('product')">
+        <div class="product-thumb">
+          <img id="cardImage" src="" alt="Product image" style="display:none">
+          <div class="image-placeholder" id="cardPlaceholder">
+            PRODUCT IMAGE
+          </div>
+        </div>
+
+        <div class="product-card-info">
+          <h3 id="cardName">ВПИШИ СЮДА НАЗВАНИЕ</h3>
+          <div class="view-hint">НАЖМИТЕ, ЧТОБЫ ПОСМОТРЕТЬ ↗</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-block">
+        <div class="section-label">ABOUT</div>
+        <h2>Our approach.</h2>
+        <p>ВПИШИ СЮДА КОРОТКОЕ ОПИСАНИЕ МАГАЗИНА.</p>
+      </div>
+      <div class="footer-block">
+        <div class="section-label">SUPPORT</div>
+        <h2>Need assistance?</h2>
+        <p>For questions and assistance, contact our support.</p>
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">
+          CONTACT SUPPORT ↗
+        </a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 DZD SHOP</div>
+  </footer>
+</section>
+
+
+<!-- PRODUCT DETAIL SCREEN -->
+
+<section id="product" class="screen">
+
+  <header>
+    <div class="header-logo">DZD SHOP</div>
+    <div class="header-label">PRODUCT DETAILS</div>
+  </header>
+
+  <main class="content">
+
+    <button class="back-btn" onclick="showScreen('category')">
+      ← BACK TO COLLECTION
+    </button>
+
+    <div class="product-detail">
+
+      <div class="detail-image">
+        <img id="detailImage" src="" alt="Product image" style="display:none">
+        <div class="image-placeholder" id="detailPlaceholder">
+          PRODUCT IMAGE
+        </div>
+      </div>
+
+      <div class="detail-info">
+
+        <div class="section-label">DZD / 001</div>
+
+        <h1 id="detailName">
+          ВПИШИ СЮДА НАЗВАНИЕ
+        </h1>
+
+        <p class="detail-description" id="detailDescription">
+          ВПИШИ СЮДА ОПИСАНИЕ ТОВАРА
+        </p>
+
+        <div class="detail-meta">
+          <div>
+            <div class="meta-label">PRICE</div>
+            <div class="meta-value" id="detailPrice">ВПИШИ ЦЕНУ</div>
+          </div>
+
+          <div>
+            <div class="meta-label">VOLUME / SIZE</div>
+            <div class="meta-value" id="detailVolume">ВПИШИ ОБЪЁМ</div>
+          </div>
+        </div>
+
+        <a
+          class="buy-btn"
+          href="https://t.me/dzd_owner"
+          target="_blank"
+        >
+          ПРИОБРЕСТИ ТОВАР ↗
+        </a>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-block">
+        <div class="section-label">ABOUT</div>
+        <h2>DZD SHOP.</h2>
+        <p>ВПИШИ СЮДА ОПИСАНИЕ МАГАЗИНА.</p>
+      </div>
+      <div class="footer-block">
+        <div class="section-label">SUPPORT</div>
+        <h2>We're here.</h2>
+        <p>Contact us if you need any assistance.</p>
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">
+          @dzd_owner ↗
+        </a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 DZD SHOP</div>
+  </footer>
+</section>
+
+
+<script>
+
+/* =========================================
+   НАСТРОЙКИ ТОВАРА — ЗАПОЛНИ САМ
+   ========================================= */
+
+const PRODUCT = {
+
+  name: "ВПИШИ СЮДА НАЗВАНИЕ",
+
+  price: "ВПИШИ ЦЕНУ",
+
+  volume: "ВПИШИ ОБЪЁМ",
+
+  description: "ВПИШИ СЮДА ОПИСАНИЕ ТОВАРА",
+
+  image: ""
+
+};
+
+
+/* =========================================
+   ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+   ========================================= */
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  if (id === 'category' || id === 'product') {
+    updateProduct();
+  }
+}
+
+
+/* =========================================
+   ОТОБРАЖЕНИЕ ТОВАРА
+   ========================================= */
+
+function updateProduct() {
+
+  document.getElementById('cardName').textContent = PRODUCT.name;
+  document.getElementById('detailName').textContent = PRODUCT.name;
+  document.getElementById('detailPrice').textContent = PRODUCT.price;
+  document.getElementById('detailVolume').textContent = PRODUCT.volume;
+  document.getElementById('detailDescription').textContent = PRODUCT.description;
+
+  const cardImage = document.getElementById('cardImage');
+  const detailImage = document.getElementById('detailImage');
+
+  const cardPlaceholder = document.getElementById('cardPlaceholder');
+  const detailPlaceholder = document.getElementById('detailPlaceholder');
+
+  if (PRODUCT.image.trim() !== "") {
+    cardImage.src = PRODUCT.image;
+    detailImage.src = PRODUCT.image;
+
+    cardImage.style.display = "block";
+    detailImage.style.display = "block";
+
+    cardPlaceholder.style.display = "none";
+    detailPlaceholder.style.display = "none";
+  } else {
+    cardImage.style.display = "none";
+    detailImage.style.display = "none";
+
+    cardPlaceholder.style.display = "block";
+    detailPlaceholder.style.display = "block";
+  }
+}
+
+updateProduct();
+
+</script>
+
+</body>
+</html>
+```
