@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -31,19 +32,22 @@ body {
   font-family: 'DM Sans', sans-serif;
   font-weight: 300;
   letter-spacing: .3px;
-  overflow: hidden; /* Скрываем скролл на старте */
+  overflow: hidden;
 }
+
 body.scrollable { overflow: auto; }
 
 button, a { font: inherit; }
 button { cursor: pointer; }
 
-/* Экраны */
+/* ЭКРАНЫ */
+
 .screen {
   display: none;
   min-height: 100vh;
-  animation: fadeIn 0.4s ease;
+  animation: fadeIn .4s ease;
 }
+
 .screen.active { display: block; }
 
 @keyframes fadeIn {
@@ -51,9 +55,10 @@ button { cursor: pointer; }
   to { opacity: 1; }
 }
 
-/* --- СТАРТОВЫЙ ЭКРАН (Intro) --- */
+/* СТАРТОВЫЙ ЭКРАН */
+
 #intro {
-  position: fixed; /* Фиксируем, чтобы он был отдельной страницей */
+  position: fixed;
   inset: 0;
   z-index: 100;
   display: flex;
@@ -62,8 +67,10 @@ button { cursor: pointer; }
   align-items: center;
   padding: 35px 22px;
   text-align: center;
-  background: radial-gradient(ellipse at 50% 45%, rgba(74,117,105,.13), transparent 55%), var(--bg);
-  transition: opacity 0.5s ease;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(74,117,105,.13), transparent 55%),
+    var(--bg);
+  transition: opacity .5s ease;
 }
 
 #intro.hidden {
@@ -81,9 +88,28 @@ button { cursor: pointer; }
   align-items: center;
 }
 
-.eyebrow { color: var(--sea-light); font-size: 10px; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 20px;}
-.logo { font-family: 'Italiana', serif; font-size: clamp(65px, 14vw, 112px); font-weight: 400; letter-spacing: 5px; margin: 0 0 5px; color: #e4e0d5; }
-.logo-sub { font-size: 10px; letter-spacing: 7px; color: var(--sea); }
+.eyebrow {
+  color: var(--sea-light);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-family: 'Italiana', serif;
+  font-size: clamp(65px, 14vw, 112px);
+  font-weight: 400;
+  letter-spacing: 5px;
+  margin: 0 0 5px;
+  color: #e4e0d5;
+}
+
+.logo-sub {
+  font-size: 10px;
+  letter-spacing: 7px;
+  color: var(--sea);
+}
 
 .disclaimer {
   margin: 35px auto;
@@ -98,7 +124,7 @@ button { cursor: pointer; }
 }
 
 .primary-btn {
-  border: 1px solid var(--sea); /* Обводка */
+  border: 1px solid var(--sea);
   color: var(--stone);
   background: transparent;
   padding: 16px 55px;
@@ -107,9 +133,14 @@ button { cursor: pointer; }
   transition: .3s;
   text-decoration: none;
 }
-.primary-btn:hover { background: var(--sea); color: #07100e; }
 
-/* --- ОБЩИЕ СТИЛИ --- */
+.primary-btn:hover {
+  background: var(--sea);
+  color: #07100e;
+}
+
+/* ОБЩИЕ СТИЛИ */
+
 header {
   height: 78px;
   display: flex;
@@ -119,101 +150,220 @@ header {
   border-bottom: 1px solid var(--line);
 }
 
-.header-logo { font-family: 'Italiana', serif; font-size: 27px; letter-spacing: 2px; color: var(--stone); }
+.header-logo {
+  font-family: 'Italiana', serif;
+  font-size: 27px;
+  letter-spacing: 2px;
+  color: var(--stone);
+}
 
-/* Кнопка Contact Manager */
 .contact-manager-btn {
-  border: 1px solid var(--sea); /* Обводка */
+  border: 1px solid var(--sea);
   color: var(--sea-light);
   background: transparent;
   padding: 10px 20px;
   font-size: 10px;
   letter-spacing: 2px;
   text-decoration: none;
-  transition: 0.3s;
+  transition: .3s;
 }
-.contact-manager-btn:hover { background: var(--sea); color: #07100e; }
 
-.content { max-width: 1080px; margin: auto; padding: 85px 25px; }
+.contact-manager-btn:hover {
+  background: var(--sea);
+  color: #07100e;
+}
 
-.section-label { color: var(--sea); font-size: 10px; letter-spacing: 4px; text-transform: uppercase; }
-h1, h2, h3 { font-family: 'Italiana', serif; font-weight: 400; }
-.page-title { font-size: clamp(42px, 8vw, 65px); margin: 15px 0; }
-.subtitle { color: var(--muted); font-size: 13px; line-height: 1.8; }
+.content {
+  max-width: 1080px;
+  margin: auto;
+  padding: 85px 25px;
+}
 
-.back-btn { background: none; border: 0; color: var(--sea-light); font-size: 11px; letter-spacing: 2px; padding: 0; margin-bottom: 45px; cursor: pointer;}
+.section-label {
+  color: var(--sea);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
 
-/* --- КАТЕГОРИИ (Компактные) --- */
+h1, h2, h3 {
+  font-family: 'Italiana', serif;
+  font-weight: 400;
+}
+
+.page-title {
+  font-size: clamp(42px, 8vw, 65px);
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.back-btn {
+  background: none;
+  border: 0;
+  color: var(--sea-light);
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 0;
+  margin-bottom: 45px;
+  cursor: pointer;
+}
+
+/* КАТЕГОРИИ */
+
 .category-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 40px;
 }
 
 .category-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 25px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    color: var(--stone);
-    cursor: pointer;
-    transition: 0.3s;
-    text-decoration: none;
-    font-family: 'Italiana', serif;
-    font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 25px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--stone);
+  cursor: pointer;
+  transition: .3s;
+  text-decoration: none;
+  font-family: 'Italiana', serif;
+  font-size: 24px;
 }
 
 .category-item:hover {
-    border-color: var(--sea);
-    background: var(--panel2);
+  border-color: var(--sea);
+  background: var(--panel2);
 }
 
 .category-item span {
-    color: var(--sea);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
+  color: var(--sea);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
-/* --- КАРТОЧКИ ТОВАРОВ --- */
-.product-card { width: 100%; max-width: 340px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; transition: .3s; }
-.product-card:hover { border-color: var(--sea); transform: translateY(-4px); }
+/* КАРТОЧКИ ТОВАРОВ */
 
-.product-thumb { height: 260px; background: var(--panel2); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.product-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.image-placeholder { color: var(--muted); font-size: 10px; letter-spacing: 3px; }
+.product-card {
+  width: 100%;
+  max-width: 340px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.product-card:hover {
+  border-color: var(--sea);
+  transform: translateY(-4px);
+}
+
+.product-thumb {
+  height: 260px;
+  background: var(--panel2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-placeholder {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
 
 .product-card-info { padding: 23px; }
-.product-card-info h3 { font-size: 24px; margin: 0 0 10px; }
-.view-hint { font-size: 10px; letter-spacing: 2px; color: var(--sea-light); }
 
-/* --- ДЕТАЛИ ТОВАРА --- */
-.product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: start; margin-top: 20px; }
+.product-card-info h3 {
+  font-size: 24px;
+  margin: 0 0 10px;
+}
 
-.detail-image { min-height: 390px; background: var(--panel); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.detail-image img { width: 100%; height: 100%; min-height: 390px; object-fit: cover; }
+.view-hint {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--sea-light);
+}
 
-.detail-info h1 { font-size: 48px; margin: 15px 0 25px; }
-.detail-description { color: var(--muted); line-height: 2; font-size: 13px; white-space: pre-line; }
+/* ДЕТАЛИ ТОВАРА */
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.detail-image {
+  min-height: 390px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+}
+
+.detail-info h1 {
+  font-size: 48px;
+  margin: 15px 0 25px;
+}
+
+.detail-description {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 13px;
+  white-space: pre-line;
+}
 
 .detail-price-box {
   margin: 25px 0;
   padding: 20px;
-  border: 1px solid var(--sea); /* Обводка */
-  background: rgba(113,156,145,0.05);
+  border: 1px solid var(--sea);
+  background: rgba(113,156,145,.05);
   text-align: center;
 }
-.detail-price-box .meta-label { color: var(--sea-light); font-size: 10px; letter-spacing: 2px; margin-bottom: 8px; }
-.detail-price-box .price-value { font-family: 'Italiana', serif; font-size: 38px; color: var(--stone); }
+
+.detail-price-box .meta-label {
+  color: var(--sea-light);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.detail-price-box .price-value {
+  font-family: 'Italiana', serif;
+  font-size: 38px;
+  color: var(--stone);
+}
 
 .buy-btn {
   display: inline-block;
   margin-top: 18px;
   padding: 15px 30px;
-  border: 1px solid var(--sea); /* Обводка */
+  border: 1px solid var(--sea);
   background: var(--sea);
   color: #08100e;
   text-decoration: none;
@@ -223,15 +373,47 @@ h1, h2, h3 { font-family: 'Italiana', serif; font-weight: 400; }
   width: 100%;
   text-align: center;
 }
-.buy-btn:hover { background: transparent; color: var(--sea-light); }
 
-/* --- ФУТЕР --- */
-footer { border-top: 1px solid var(--line); padding: 65px 25px 30px; background: #0c1110; text-align: center; }
+.buy-btn:hover {
+  background: transparent;
+  color: var(--sea-light);
+}
 
-.footer-inner { max-width: 800px; margin: auto; display: flex; flex-direction: column; gap: 55px; align-items: center; }
-.footer-block { text-align: center; width: 100%; max-width: 500px; }
-.footer-block h2 { font-size: 32px; margin: 13px 0; }
-.footer-block p { color: var(--muted); font-size: 12px; line-height: 1.9; margin: auto; }
+/* ФУТЕР */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 65px 25px 30px;
+  background: #0c1110;
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 800px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 55px;
+  align-items: center;
+}
+
+.footer-block {
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.footer-block h2 {
+  font-size: 32px;
+  margin: 13px 0;
+}
+
+.footer-block p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin: auto;
+}
 
 .support-link {
   color: var(--sea-light);
@@ -240,18 +422,25 @@ footer { border-top: 1px solid var(--line); padding: 65px 25px 30px; background:
   letter-spacing: 2px;
   display: inline-block;
   margin-top: 15px;
-  border: 1px solid var(--sea); /* Обводка */
+  border: 1px solid var(--sea);
   padding: 10px 20px;
-  transition: 0.3s;
+  transition: .3s;
 }
-.support-link:hover { background: var(--sea); color: #07100e; }
 
-/* --- ИСПРАВЛЕННЫЙ 3D КУБ --- */
+.support-link:hover {
+  background: var(--sea);
+  color: #07100e;
+}
+
+/* 3D КОРОБКА
+   Новые размеры: 440 × 500 × 110 px
+*/
+
 .footer-3d-object {
-  width: 160px;
-  height: 220px;
-  perspective: 1000px;
-  margin: 40px auto 0;
+  width: 440px;
+  height: 500px;
+  perspective: 1500px;
+  margin: 0 auto 55px;
   position: relative;
 }
 
@@ -261,7 +450,7 @@ footer { border-top: 1px solid var(--line); padding: 65px 25px 30px; background:
   position: relative;
   transform-style: preserve-3d;
   transform-origin: center center;
-  animation: rotateObject 20s linear infinite;
+  animation: rotateObject 24s linear infinite;
 }
 
 .face {
@@ -270,49 +459,346 @@ footer { border-top: 1px solid var(--line); padding: 65px 25px 30px; background:
   top: 50%;
   transform-origin: center center;
   border: 1px solid var(--sea);
-  background: rgba(113,156,145,0.05);
-  box-shadow: inset 0 0 40px rgba(113,156,145,0.2), 0 0 10px rgba(164,196,184,0.1);
+  background: rgba(113,156,145,.025);
+  box-shadow:
+    inset 0 0 34px rgba(113,156,145,.10),
+    0 0 14px rgba(164,196,184,.08);
   color: var(--sea-light);
   font-family: 'DM Sans', sans-serif;
   display: flex;
   flex-direction: column;
-  padding: 15px;
+  padding: 18px;
   box-sizing: border-box;
-  text-shadow: 0 0 5px rgba(113,156,145,0.5);
-  /* backface-visibility: hidden;  Убираем, чтобы видеть внутренности для эффекта стекла */
+  backface-visibility: visible;
+  text-shadow: 0 0 5px rgba(113,156,145,.25);
 }
 
-/* Все грани собраны вокруг общего центра.
-   Размер коробки: 160 × 220 × 100 px. */
-.face-front  { width: 160px; height: 220px; transform: translate(-50%, -50%) translateZ(50px); }
-.face-back   { width: 160px; height: 220px; transform: translate(-50%, -50%) rotateY(180deg) translateZ(50px); }
-.face-right  { width: 100px; height: 220px; transform: translate(-50%, -50%) rotateY(90deg) translateZ(80px); }
-.face-left   { width: 100px; height: 220px; transform: translate(-50%, -50%) rotateY(-90deg) translateZ(80px); }
-.face-top    { width: 160px; height: 100px; transform: translate(-50%, -50%) rotateX(90deg) translateZ(110px); }
-.face-bottom { width: 160px; height: 100px; transform: translate(-50%, -50%) rotateX(-90deg) translateZ(110px); }
+/* Геометрия коробки:
+   лицевая и задняя стороны: 440 × 500 px
+   боковые стороны: 110 × 500 px
+   верх и низ: 440 × 110 px
+   глубина: 110 px
+*/
 
-/* Внутреннее наполнение */
-.face-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
-.face-logo-svg { width: 20px; height: 20px; fill: var(--sea-light); }
-.face-title { font-size: 18px; color: var(--stone); letter-spacing: 1px; }
-.face-subtitle { font-size: 7px; margin-bottom: 5px; letter-spacing: 0.5px; }
-.face-mg { font-size: 12px; border: 1px solid var(--sea-light); padding: 2px 8px; display: inline-block; margin-top: 5px; width: fit-content; }
-.face-bottom-text { margin-top: auto; font-size: 6px; line-height: 1.4; opacity: 0.8; }
+.face-front {
+  width: 440px;
+  height: 500px;
+  transform: translate(-50%,-50%) translateZ(55px);
+}
+
+.face-back {
+  width: 440px;
+  height: 500px;
+  transform: translate(-50%,-50%) rotateY(180deg) translateZ(55px);
+}
+
+.face-right {
+  width: 110px;
+  height: 500px;
+  transform: translate(-50%,-50%) rotateY(90deg) translateZ(220px);
+}
+
+.face-left {
+  width: 110px;
+  height: 500px;
+  transform: translate(-50%,-50%) rotateY(-90deg) translateZ(220px);
+}
+
+.face-top {
+  width: 440px;
+  height: 110px;
+  transform: translate(-50%,-50%) rotateX(90deg) translateZ(250px);
+}
+
+.face-bottom {
+  width: 440px;
+  height: 110px;
+  transform: translate(-50%,-50%) rotateX(-90deg) translateZ(250px);
+}
+
+/* ПЕРЕДНЯЯ СТОРОНА */
+
+.face-front {
+  padding: 0;
+  display: block;
+}
+
+.face-front .face-logo {
+  position: absolute;
+  left: 10%;
+  top: 17%;
+  width: 86%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.face-front .face-logo-svg {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  fill: var(--sea);
+  stroke: var(--sea);
+  stroke-width: 1;
+}
+
+.face-front .face-title {
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -.7px;
+  white-space: nowrap;
+}
+
+.face-front .face-subtitle {
+  position: absolute;
+  left: 29%;
+  top: 29%;
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.face-front .face-mg {
+  position: absolute;
+  left: 29%;
+  top: 37%;
+  width: calc(71% - 18px);
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--sea);
+  border-radius: 6px;
+  font-size: 25px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.face-front .face-bottom-text {
+  position: absolute;
+  left: 10%;
+  top: 57%;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  opacity: .95;
+}
+
+.face-front .face-bottom-text .face-copyright {
+  position: absolute;
+  left: 0;
+  top: 175px;
+  white-space: nowrap;
+}
+
+/* ЗАДНЯЯ И БОКОВЫЕ СТОРОНЫ */
+
+.face-back { padding: 20px; }
+
+.face-back .face-logo { justify-content: flex-end; }
+
+.face-back .face-subtitle {
+  text-align: right;
+  margin: 0 0 8px;
+}
+
+.face-back .face-mg {
+  width: auto;
+  align-self: flex-end;
+}
+
+.face-right .face-subtitle,
+.face-left .face-subtitle {
+  margin: 12px 0 0;
+  font-size: 10px;
+  writing-mode: vertical-rl;
+}
+
+/* ВЕРХ И НИЗ КОРОБКИ */
+
+.face-top { padding: 6px; }
+
+.face-top::before,
+.face-top::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--sea);
+  opacity: .9;
+  pointer-events: none;
+}
+
+.face-top::before {
+  left: 24px;
+  top: 12px;
+  width: 112px;
+  height: 42px;
+}
+
+.face-top::after {
+  right: 25px;
+  top: 12px;
+  width: 55px;
+  height: 24px;
+}
+
+.face-top .face-title {
+  font-size: 14px !important;
+  text-align: center;
+  width: 100%;
+  margin-top: 42px;
+}
+
+.face-bottom .face-title {
+  font-size: 15px !important;
+  text-align: center;
+  width: 100%;
+}
 
 @keyframes rotateObject {
-  0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
-  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+  0% {
+    transform: rotateX(0) rotateY(0) rotateZ(0);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+  }
 }
 
-.copyright { max-width: 1080px; margin: 55px auto 0; padding-top: 20px; border-top: 1px solid var(--line); color: #65716c; font-size: 9px; letter-spacing: 2px; }
+/* ИНТЕРАКТИВНЫЙ ШТУРВАЛ */
+
+.wheel-section {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 35px;
+  padding: 20px;
+  text-align: center;
+}
+
+.wheel-label {
+  color: var(--sea);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.nautical-wheel {
+  display: block;
+  width: min(300px, 80vw);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  touch-action: none;
+  pointer-events: all;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nautical-wheel:active { cursor: grabbing; }
+
+/* Вращаем всю группу относительно центра SVG */
+
+#wheelRotor {
+  transform-box: view-box;
+  transform-origin: 150px 150px;
+  will-change: transform;
+}
+
+.wheel-rim {
+  fill: none;
+  stroke: var(--sea);
+  stroke-width: 3;
+}
+
+.wheel-inner-rim {
+  fill: none;
+  stroke: var(--sea-light);
+  stroke-width: 1.5;
+  opacity: .8;
+}
+
+.wheel-spoke {
+  stroke: var(--sea-light);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.wheel-handle {
+  fill: var(--panel2);
+  stroke: var(--sea);
+  stroke-width: 2;
+}
+
+.wheel-hub {
+  fill: var(--sea);
+  stroke: var(--sea-light);
+  stroke-width: 2;
+}
+
+.wheel-center {
+  fill: var(--bg);
+  stroke: var(--sea-light);
+  stroke-width: 1.5;
+}
+
+.wheel-hint {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+}
+
+.copyright {
+  max-width: 1080px;
+  margin: 55px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: #65716c;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* АДАПТИВНОСТЬ */
 
 @media(max-width: 700px) {
+  .footer-3d-object {
+    transform: scale(.72);
+    transform-origin: top center;
+    margin-bottom: -120px;
+  }
+
   header { padding: 0 22px; }
+
   .content { padding: 60px 22px; }
-  .product-detail { grid-template-columns: 1fr; gap: 30px; }
+
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
   .detail-image { min-height: 290px; }
   .detail-image img { min-height: 290px; }
-  .category-item { font-size: 20px; padding: 15px 20px; }
+
+  .category-item {
+    font-size: 20px;
+    padding: 15px 20px;
+  }
+
+  .contact-manager-btn {
+    padding: 9px 10px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+@media(max-width: 420px) {
+  .footer-3d-object {
+    transform: scale(.62);
+    margin-bottom: -190px;
+  }
+
+  .header-logo { font-size: 22px; }
 }
 </style>
 </head>
@@ -320,6 +806,7 @@ footer { border-top: 1px solid var(--line); padding: 65px 25px 30px; background:
 <body>
 
 <!-- СТАРТОВЫЙ ЭКРАН -->
+
 <div id="intro">
   <div class="intro-content">
     <div class="eyebrow">ЭКСКЛЮЗИВНАЯ КОЛЛЕКЦИЯ</div>
@@ -336,18 +823,23 @@ footer { border-top: 1px solid var(--line); padding: 65px 25px 30px; background:
 
 
 <!-- ГЛАВНАЯ СТРАНИЦА -->
+
 <section id="home" class="screen">
+
   <header>
     <div class="header-logo">DZD SHOP</div>
-    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">
+      СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ
+    </a>
   </header>
 
   <main class="content">
     <div class="section-label">01 / КАТАЛОГ</div>
     <h1 class="page-title">Исследуйте.</h1>
-    <p class="subtitle">Тщательно подобранная коллекция. Качество в каждой детали.</p>
+    <p class="subtitle">
+      Тщательно подобранная коллекция. Качество в каждой детали.
+    </p>
 
-    <!-- Компактные категории -->
     <div class="category-list">
       <div class="category-item" onclick="showScreen('category')">
         <div>КАТЕГОРИЯ 01</div>
@@ -357,175 +849,365 @@ footer { border-top: 1px solid var(--line); padding: 65px 25px 30px; background:
   </main>
 
   <footer>
+
+    <!-- КОРОБКА ПЕРЕД БЛОКАМИ О НАС И ПОДДЕРЖКА -->
+
+    <div class="footer-3d-object">
+      <div class="object-3d">
+
+        <!-- ПЕРЕДНЯЯ ГРАНЬ -->
+
+        <div class="face face-front">
+
+          <div class="face-logo">
+            <svg class="face-logo-svg" viewBox="0 0 24 24">
+              <path d="M10.8 1.5C10.8 5.2 8.5 8.5 3.2 10.1C1.5 10.6 1.5 13.4 3.2 13.9C8.5 15.5 10.8 18.8 10.8 22.5C10.8 24.5 13.2 24.5 13.2 22.5C13.2 18.8 15.5 15.5 20.8 13.9C22.5 13.4 22.5 10.6 20.8 10.1C15.5 8.5 13.2 5.2 13.2 1.5C13.2 -0.5 10.8 -0.5 10.8 1.5Z"/>
+            </svg>
+
+            <span class="face-title">Balversa™</span>
+          </div>
+
+          <div class="face-subtitle">(erdafitinib) tablets</div>
+
+          <div class="face-mg">5 mg</div>
+
+          <div class="face-bottom-text">
+            Product of Switzerland<br>
+            <strong>Manufactured for:</strong><br>
+            Janssen Products, LP<br>
+            Horsham, PA 19044
+
+            <span class="face-copyright">© 2019 Janssen</span>
+          </div>
+
+        </div>
+
+        <!-- ЗАДНЯЯ ГРАНЬ -->
+
+        <div class="face face-back">
+          <div class="face-logo" style="justify-content:flex-end;">
+            <span class="face-title">Balversa™</span>
+          </div>
+
+          <div class="face-subtitle" style="text-align:right;">
+            (erdafitinib)
+          </div>
+
+          <div class="face-mg" style="margin-left:auto;">
+            5 mg
+          </div>
+        </div>
+
+        <!-- ПРАВАЯ ГРАНЬ -->
+
+        <div class="face face-right">
+          <div class="face-subtitle" style="margin-top:10px;">
+            Prescription only
+          </div>
+        </div>
+
+        <!-- ЛЕВАЯ ГРАНЬ -->
+
+        <div class="face face-left">
+          <div class="face-subtitle" style="margin-top:10px;">
+            Janssen
+          </div>
+        </div>
+
+        <!-- ВЕРХНЯЯ ГРАНЬ -->
+
+        <div class="face face-top">
+          <div class="face-title" style="font-size:12px;text-align:center;width:100%;">
+            Balversa
+          </div>
+        </div>
+
+        <!-- НИЖНЯЯ ГРАНЬ -->
+
+        <div class="face face-bottom">
+          <div class="face-title" style="font-size:12px;text-align:center;width:100%;">
+            5 mg
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- БЛОК О НАС И ПОДДЕРЖКА -->
+
     <div class="footer-inner">
+
       <div class="footer-block">
         <div class="section-label">О НАС</div>
         <h2>Наш подход.</h2>
-        <p>Мы предоставляем доступ к редким соединениям для исследовательских целей. Наш фокус — качество, конфиденциальность и надежная логистика.</p>
+        <p>
+          Мы предоставляем доступ к редким соединениям для исследовательских целей. Наш фокус — качество, конфиденциальность и надежная логистика.
+        </p>
       </div>
 
       <div class="footer-block">
         <div class="section-label">ПОДДЕРЖКА</div>
         <h2>Нужна помощь?</h2>
-        <p>Наша команда поддержки всегда на связи, чтобы ответить на ваши вопросы и помочь с выбором.</p>
-        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">НАПИСАТЬ В ПОДДЕРЖКУ ↗</a>
-      </div>
+        <p>
+          Наша команда поддержки всегда на связи, чтобы ответить на ваши вопросы и помочь с выбором.
+        </p>
 
-      <!-- ИДЕАЛЬНЫЙ 3D КУБ -->
-      <div class="footer-3d-object">
-        <div class="object-3d">
-          <div class="face face-front">
-            <div class="face-logo">
-              <svg class="face-logo-svg" viewBox="0 0 24 24">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-              </svg>
-              <span class="face-title">Balversa™</span>
-            </div>
-            <div class="face-subtitle">(erdafitinib) таблетки</div>
-            <div class="face-mg">5 мг</div>
-            <div class="face-bottom-text">
-              Произведено в Швейцарии<br>
-              Для:<br>
-              Janssen Products, LP<br>
-              Horsham, PA 19044<br>
-              © 2019 Janssen
-            </div>
-          </div>
-
-          <div class="face face-back">
-            <div class="face-logo" style="justify-content: flex-end;">
-              <span class="face-title">Balversa™</span>
-            </div>
-            <div class="face-subtitle" style="text-align: right;">(erdafitinib)</div>
-            <div class="face-mg" style="margin-left: auto;">5 мг</div>
-          </div>
-
-          <div class="face face-right">
-            <div class="face-subtitle" style="margin-top: 10px;">Только по рецепту</div>
-          </div>
-
-          <div class="face face-left">
-            <div class="face-subtitle" style="margin-top: 10px;">Janssen</div>
-          </div>
-
-          <div class="face face-top">
-            <div class="face-title" style="font-size: 12px; text-align: center; width: 100%;">Balversa</div>
-          </div>
-
-          <div class="face face-bottom">
-            <div class="face-title" style="font-size: 12px; text-align: center; width: 100%;">5 мг</div>
-          </div>
-        </div>
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">
+          НАПИСАТЬ В ПОДДЕРЖКУ ↗
+        </a>
       </div>
 
     </div>
-    <div class="copyright">© 2026 DZD SHOP — ВСЕ ПРАВА ЗАЩИЩЕНЫ</div>
+
+
+    <!-- ИНТЕРАКТИВНЫЙ ШТУРВАЛ -->
+
+    <div class="wheel-section">
+
+      <div class="wheel-label">DZD / NAVIGATION</div>
+
+      <svg
+        id="nauticalWheel"
+        class="nautical-wheel"
+        viewBox="0 0 300 300"
+        role="img"
+        aria-label="Интерактивный штурвал. Вращайте мышью или пальцем."
+        tabindex="0"
+      >
+
+        <!-- Область захвата находится под вращающейся группой -->
+
+        <circle
+          cx="150"
+          cy="150"
+          r="145"
+          fill="transparent"
+          pointer-events="all"
+        />
+
+        <!-- ВСЕ ЧАСТИ ШТУРВАЛА ВНУТРИ ОДНОЙ ВРАЩАЮЩЕЙСЯ ГРУППЫ -->
+
+        <g id="wheelRotor">
+
+          <!-- Внешний и внутренний обод -->
+
+          <circle class="wheel-rim" cx="150" cy="150" r="137"/>
+          <circle class="wheel-inner-rim" cx="150" cy="150" r="126"/>
+
+          <!-- Четыре основные спицы -->
+
+          <g class="wheel-spoke">
+            <line x1="150" y1="31" x2="150" y2="269"/>
+            <line x1="31" y1="150" x2="269" y2="150"/>
+            <line x1="66" y1="66" x2="234" y2="234"/>
+            <line x1="234" y1="66" x2="66" y2="234"/>
+          </g>
+
+          <!-- Рукоятки -->
+
+          <g>
+            <circle class="wheel-handle" cx="150" cy="18" r="9"/>
+            <circle class="wheel-handle" cx="150" cy="282" r="9"/>
+            <circle class="wheel-handle" cx="18" cy="150" r="9"/>
+            <circle class="wheel-handle" cx="282" cy="150" r="9"/>
+
+            <circle class="wheel-handle" cx="56" cy="56" r="9"/>
+            <circle class="wheel-handle" cx="244" cy="56" r="9"/>
+            <circle class="wheel-handle" cx="56" cy="244" r="9"/>
+            <circle class="wheel-handle" cx="244" cy="244" r="9"/>
+          </g>
+
+          <!-- Центральная втулка -->
+
+          <circle class="wheel-hub" cx="150" cy="150" r="25"/>
+          <circle class="wheel-center" cx="150" cy="150" r="11"/>
+
+        </g>
+
+      </svg>
+
+      <div class="wheel-hint">ПОТЯНИТЕ, ЧТОБЫ ВРАЩАТЬ</div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 DZD SHOP — ВСЕ ПРАВА ЗАЩИЩЕНЫ
+    </div>
+
   </footer>
+
 </section>
 
 
 <!-- СТРАНИЦА КАТЕГОРИИ -->
+
 <section id="category" class="screen">
+
   <header>
     <div class="header-logo">DZD SHOP</div>
-    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">
+      СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ
+    </a>
   </header>
 
   <main class="content">
-    <button class="back-btn" onclick="showScreen('home')">← НАЗАД В МАГАЗИН</button>
+
+    <button class="back-btn" onclick="showScreen('home')">
+      ← НАЗАД В МАГАЗИН
+    </button>
+
     <div class="section-label">КОЛЛЕКЦИЯ</div>
     <h1 class="page-title">Товары</h1>
 
     <div class="category-grid">
+
       <div class="product-card" onclick="showScreen('product')">
+
         <div class="product-thumb">
           <img id="cardImage" src="" alt="Фото товара" style="display:none">
-          <div class="image-placeholder" id="cardPlaceholder">ФОТО ТОВАРА</div>
+          <div class="image-placeholder" id="cardPlaceholder">
+            ФОТО ТОВАРА
+          </div>
         </div>
+
         <div class="product-card-info">
           <h3 id="cardName">ВПИШИ НАЗВАНИЕ</h3>
           <div class="view-hint">НАЖМИТЕ ДЛЯ ПРОСМОТРА ↗</div>
         </div>
+
       </div>
+
     </div>
+
   </main>
 
   <footer>
+
     <div class="footer-inner">
+
       <div class="footer-block">
         <div class="section-label">О НАС</div>
         <h2>Наш подход.</h2>
         <p>ВПИШИ ЗДЕСЬ КОРОТКОЕ ОПИСАНИЕ.</p>
       </div>
+
       <div class="footer-block">
         <div class="section-label">ПОДДЕРЖКА</div>
         <h2>Нужна помощь?</h2>
         <p>Свяжитесь с нами по любым вопросам.</p>
-        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">НАПИСАТЬ В ПОДДЕРЖКУ ↗</a>
+
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">
+          НАПИСАТЬ В ПОДДЕРЖКУ ↗
+        </a>
       </div>
+
     </div>
+
     <div class="copyright">© 2026 DZD SHOP</div>
+
   </footer>
+
 </section>
 
 
 <!-- СТРАНИЦА ТОВАРА -->
+
 <section id="product" class="screen">
+
   <header>
     <div class="header-logo">DZD SHOP</div>
-    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">
+      СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ
+    </a>
   </header>
 
   <main class="content">
-    <button class="back-btn" onclick="showScreen('category')">← НАЗАД В КАТЕГОРИЮ</button>
+
+    <button class="back-btn" onclick="showScreen('category')">
+      ← НАЗАД В КАТЕГОРИЮ
+    </button>
 
     <div class="product-detail">
+
       <div class="detail-image">
         <img id="detailImage" src="" alt="Фото товара" style="display:none">
-        <div class="image-placeholder" id="detailPlaceholder">ФОТО ТОВАРА</div>
+
+        <div class="image-placeholder" id="detailPlaceholder">
+          ФОТО ТОВАРА
+        </div>
       </div>
 
       <div class="detail-info">
+
         <div class="section-label">DZD / 001</div>
+
         <h1 id="detailName">ВПИШИ НАЗВАНИЕ</h1>
-        <p class="detail-description" id="detailDescription">ВПИШИ ОПИСАНИЕ</p>
+
+        <p class="detail-description" id="detailDescription">
+          ВПИШИ ОПИСАНИЕ
+        </p>
 
         <div class="detail-price-box">
           <div class="meta-label">ЦЕНА</div>
           <div class="price-value" id="detailPrice">ВПИШИ ЦЕНУ</div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
-            <div>
-                <div class="meta-label" style="color: var(--sea-light); font-size: 10px; letter-spacing: 2px; margin-bottom: 8px;">ОБЪЕМ / РАЗМЕР</div>
-                <div class="meta-value" id="detailVolume" style="color: var(--stone); font-size: 14px;">ВПИШИ ОБЪЕМ</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
+          <div>
+            <div style="color:var(--sea-light);font-size:10px;letter-spacing:2px;margin-bottom:8px;">
+              ОБЪЕМ / РАЗМЕР
             </div>
+
+            <div id="detailVolume" style="color:var(--stone);font-size:14px;">
+              ВПИШИ ОБЪЕМ
+            </div>
+          </div>
         </div>
 
-        <a class="buy-btn" href="https://t.me/dzd_owner" target="_blank">ПРИОБРЕСТИ ТОВАР ↗</a>
+        <a class="buy-btn" href="https://t.me/dzd_owner" target="_blank">
+          ПРИОБРЕСТИ ТОВАР ↗
+        </a>
+
       </div>
+
     </div>
+
   </main>
 
   <footer>
+
     <div class="footer-inner">
+
       <div class="footer-block">
         <div class="section-label">О НАС</div>
         <h2>DZD SHOP.</h2>
         <p>ВПИШИ ОПИСАНИЕ.</p>
       </div>
+
       <div class="footer-block">
         <div class="section-label">ПОДДЕРЖКА</div>
         <h2>Мы здесь.</h2>
         <p>Свяжитесь с нами, если нужна помощь.</p>
-        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">@dzd_owner ↗</a>
+
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">
+          @dzd_owner ↗
+        </a>
       </div>
+
     </div>
+
     <div class="copyright">© 2026 DZD SHOP</div>
+
   </footer>
+
 </section>
 
+
 <script>
+
+/* ДАННЫЕ ТОВАРА */
+
 const PRODUCT = {
   name: "ВПИШИ НАЗВАНИЕ",
   price: "ВПИШИ ЦЕНУ",
@@ -534,28 +1216,40 @@ const PRODUCT = {
   image: ""
 };
 
-// Вход в магазин (удаляет стартовый экран)
+
+/* ВХОД В МАГАЗИН */
+
 function enterShop() {
-    document.getElementById('intro').classList.add('hidden');
-    document.body.classList.add('scrollable');
-    showScreen('home');
+  document.getElementById('intro').classList.add('hidden');
+  document.body.classList.add('scrollable');
+  showScreen('home');
 }
 
-// Переключение экранов
+
+/* ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ */
+
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(screen => {
     screen.classList.remove('active');
   });
+
   document.getElementById(id).classList.add('active');
 
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  window.scrollTo({
+    top: 0,
+    behavior: 'instant'
+  });
 
   if (id === 'category' || id === 'product') {
     updateProduct();
   }
 }
 
+
+/* ОБНОВЛЕНИЕ ИНФОРМАЦИИ О ТОВАРЕ */
+
 function updateProduct() {
+
   document.getElementById('cardName').textContent = PRODUCT.name;
   document.getElementById('detailName').textContent = PRODUCT.name;
   document.getElementById('detailPrice').textContent = PRODUCT.price;
@@ -564,25 +1258,138 @@ function updateProduct() {
 
   const cardImage = document.getElementById('cardImage');
   const detailImage = document.getElementById('detailImage');
+
   const cardPlaceholder = document.getElementById('cardPlaceholder');
   const detailPlaceholder = document.getElementById('detailPlaceholder');
 
   if (PRODUCT.image.trim() !== "") {
+
     cardImage.src = PRODUCT.image;
     detailImage.src = PRODUCT.image;
+
     cardImage.style.display = "block";
     detailImage.style.display = "block";
+
     cardPlaceholder.style.display = "none";
     detailPlaceholder.style.display = "none";
+
   } else {
+
     cardImage.style.display = "none";
     detailImage.style.display = "none";
+
     cardPlaceholder.style.display = "block";
     detailPlaceholder.style.display = "block";
   }
 }
 
+
+/* ВРАЩЕНИЕ ШТУРВАЛА */
+
+(() => {
+
+  const wheel = document.getElementById('nauticalWheel');
+  const rotor = document.getElementById('wheelRotor');
+
+  if (!wheel || !rotor) return;
+
+  let angle = 0;
+  let previousPointerAngle = 0;
+  let dragging = false;
+
+  /* Угол указателя относительно центра штурвала */
+
+  function getPointerAngle(event) {
+
+    const rect = wheel.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    return Math.atan2(
+      event.clientY - centerY,
+      event.clientX - centerX
+    ) * 180 / Math.PI;
+  }
+
+  /* Начало вращения */
+
+  function startDragging(event) {
+
+    if (event.button !== undefined && event.button !== 0) {
+      return;
+    }
+
+    dragging = true;
+
+    previousPointerAngle = getPointerAngle(event);
+
+    if (wheel.setPointerCapture) {
+      wheel.setPointerCapture(event.pointerId);
+    }
+
+    event.preventDefault();
+  }
+
+  /* Перемещение указателя */
+
+  function moveDragging(event) {
+
+    if (!dragging) return;
+
+    const nextPointerAngle = getPointerAngle(event);
+
+    let delta = nextPointerAngle - previousPointerAngle;
+
+    /* Исправляем переход через -180 / 180 градусов */
+
+    if (delta > 180) delta -= 360;
+    if (delta < -180) delta += 360;
+
+    angle += delta;
+    previousPointerAngle = nextPointerAngle;
+
+    rotor.style.transform = `rotate(${angle}deg)`;
+  }
+
+  /* Завершение вращения */
+
+  function stopDragging() {
+    dragging = false;
+  }
+
+  wheel.addEventListener('pointerdown', startDragging);
+
+  window.addEventListener('pointermove', moveDragging);
+
+  window.addEventListener('pointerup', stopDragging);
+
+  window.addEventListener('pointercancel', stopDragging);
+
+  /* Поддержка клавиатуры */
+
+  wheel.addEventListener('keydown', event => {
+
+    if (event.key === 'ArrowRight') {
+      angle += 15;
+    } else if (event.key === 'ArrowLeft') {
+      angle -= 15;
+    } else {
+      return;
+    }
+
+    rotor.style.transform = `rotate(${angle}deg)`;
+
+    event.preventDefault();
+  });
+
+})();
+
+
+/* ПЕРВОНАЧАЛЬНОЕ ОБНОВЛЕНИЕ */
+
 updateProduct();
+
 </script>
 
 </body>
