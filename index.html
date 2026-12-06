@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,7 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -29,7 +28,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: .3px;
   overflow: hidden;
 }
@@ -86,9 +85,8 @@ button { cursor: pointer; }
   margin-bottom: 20px;
 }
 .logo {
-  font-family: 'Italiana', serif;
   font-size: clamp(65px, 14vw, 112px);
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 5px;
   margin: 0 0 5px;
   color: var(--white);
@@ -133,9 +131,30 @@ header {
   padding: 0 7%;
   border-bottom: 1px solid var(--border);
 }
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+/* Место под картинку */
+.header-img-placeholder {
+    width: 40px;
+    height: 40px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.header-img-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .header-logo {
-  font-family: 'Italiana', serif;
   font-size: 27px;
+  font-weight: 700;
   letter-spacing: 2px;
   color: var(--white);
 }
@@ -165,13 +184,13 @@ header {
   text-transform: uppercase;
 }
 h1, h2, h3 {
-  font-family: 'Italiana', serif;
-  font-weight: 400;
+  font-weight: 500;
 }
 .page-title {
   font-size: clamp(42px, 8vw, 65px);
   margin: 15px 0;
   color: var(--white);
+  font-weight: 700;
 }
 .subtitle {
   color: var(--text-muted);
@@ -207,8 +226,9 @@ h1, h2, h3 {
   cursor: pointer;
   transition: .3s;
   text-decoration: none;
-  font-family: 'Italiana', serif;
-  font-size: 24px;
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 .category-item:hover {
   border-color: var(--white);
@@ -216,7 +236,6 @@ h1, h2, h3 {
 }
 .category-item span {
   color: var(--white);
-  font-family: 'DM Sans', sans-serif;
   font-size: 12px;
   letter-spacing: 2px;
 }
@@ -243,12 +262,13 @@ h1, h2, h3 {
 }
 .product-card-info { padding: 23px; flex-grow: 1; display: flex; flex-direction: column;}
 .product-card-info h3 {
-  font-size: 20px;
+  font-size: 18px;
   margin: 0 0 10px;
   color: var(--white);
+  text-transform: uppercase;
+  font-weight: 600;
 }
 .product-card-info .price {
-  font-family: 'DM Sans', sans-serif;
   font-size: 16px;
   color: var(--white);
   margin-top: auto;
@@ -266,13 +286,13 @@ h1, h2, h3 {
     text-align: center;
     padding: 10px;
     font-size: 10px;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     text-decoration: none;
     border: 1px solid var(--border);
     color: var(--text);
     transition: 0.3s;
     background: transparent;
-    font-family: 'DM Sans', sans-serif;
+    text-transform: uppercase;
 }
 .card-btn:hover {
     border-color: var(--white);
@@ -292,9 +312,11 @@ h1, h2, h3 {
   margin-top: 20px;
 }
 .detail-info h1 {
-  font-size: 38px;
+  font-size: 32px;
   margin: 15px 0 25px;
   color: var(--white);
+  text-transform: uppercase;
+  font-weight: 700;
 }
 .detail-description {
   color: var(--text-muted);
@@ -316,9 +338,9 @@ h1, h2, h3 {
   margin-bottom: 8px;
 }
 .detail-price-box .price-value {
-  font-family: 'Italiana', serif;
-  font-size: 38px;
+  font-size: 32px;
   color: var(--white);
+  font-weight: 700;
 }
 
 /* КНОПКИ В ДЕТАЛЯХ */
@@ -335,32 +357,50 @@ h1, h2, h3 {
   color: var(--bg);
   text-decoration: none;
   font-size: 10px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   transition: .3s;
   text-align: center;
   flex: 1;
+  text-transform: uppercase;
+  font-weight: 600;
 }
 .buy-btn:hover {
   background: transparent;
   color: var(--white);
 }
-.reviews-btn {
-  display: inline-block;
-  padding: 15px 30px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 3px;
-  transition: .3s;
-  text-align: center;
-  flex: 1;
+
+/* БЛОК ОТЗЫВОВ */
+.reviews-block {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
 }
-.reviews-btn:hover {
-  border-color: var(--white);
-  color: var(--white);
-  background: var(--panel2);
+.reviews-block h3 {
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+.review-img-frame {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.review-img-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 515 / 790;
+    object-fit: cover;
 }
 
 /* ФУТЕР */
@@ -384,9 +424,10 @@ footer {
   max-width: 500px;
 }
 .footer-block h2 {
-  font-size: 32px;
+  font-size: 28px;
   margin: 13px 0;
   color: var(--white);
+  font-weight: 600;
 }
 .footer-block p {
   color: var(--text-muted);
@@ -404,6 +445,7 @@ footer {
   border: 1px solid var(--white);
   padding: 10px 20px;
   transition: .3s;
+  text-transform: uppercase;
 }
 .support-link:hover {
   background: var(--white);
@@ -435,7 +477,6 @@ footer {
   background: rgba(255,255,255,.02);
   box-shadow: inset 0 0 20px rgba(255,255,255,.05), 0 0 10px rgba(255,255,255,.05);
   color: var(--white);
-  font-family: 'DM Sans', sans-serif;
   display: flex;
   flex-direction: column;
   padding: 15px;
@@ -451,7 +492,7 @@ footer {
 
 .face-front .face-logo { position: absolute; left: 10%; top: 17%; width: 86%; margin: 0; display: flex; align-items: center; gap: 10px;}
 .face-front .face-logo-svg { width: 40px; height: 40px; flex: 0 0 40px; fill: var(--white); stroke: var(--white); stroke-width: 1;}
-.face-front .face-title { font-size: 28px; line-height: 1; font-weight: 600; letter-spacing: -.7px; white-space: nowrap;}
+.face-front .face-title { font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.7px; white-space: nowrap;}
 .face-front .face-subtitle { position: absolute; left: 27%; top: 29%; margin: 0; font-size: 16px; line-height: 1.2; white-space: nowrap;}
 .face-front .face-mg { position: absolute; left: 27%; top: 37%; width: calc(73% - 15px); margin: 0; padding: 4px 10px; border: 1px solid var(--white); border-radius: 4px; font-size: 18px; line-height: 1.35; font-weight: 600;}
 .face-front .face-bottom-text { position: absolute; left: 10%; top: 57%; margin: 0; font-size: 12px; line-height: 1.5; opacity: .8;}
@@ -475,7 +516,7 @@ footer {
   header { padding: 0 22px;}
   .content { padding: 60px 22px;}
   .product-detail { grid-template-columns: 1fr; gap: 30px;}
-  .category-item { font-size: 20px; padding: 15px 20px;}
+  .category-item { font-size: 16px; padding: 15px 20px;}
   .contact-manager-btn { padding: 9px 10px; font-size: 8px; letter-spacing: 1px;}
   .detail-actions { flex-direction: column; }
 }
@@ -491,12 +532,12 @@ footer {
 <!-- СТАРТОВЫЙ ЭКРАН -->
 <div id="intro">
   <div class="intro-content">
-    <div class="eyebrow">ЭКСКЛЮЗИВНАЯ КОЛЛЕКЦИЯ</div>
+    <div class="eyebrow">EXCLUSIVE COLLECTION</div>
     <div class="logo">DZD</div>
-    <div class="logo-sub">М А Г А З И Н</div>
+    <div class="logo-sub">S H O P</div>
 
     <div class="disclaimer">
-      <strong>ДИСКЛЕЙМЕР:</strong> Все препараты, представленные на данном сайте, предназначены исключительно для научных исследований (Research Use Only). Они не являются лекарственными средствами и не предназначены для диагностики, лечения или профилактики заболеваний. Администрация сайта не несет ответственности за любое использование данных веществ вне лабораторных условий.
+      <strong>DISCLAIMER:</strong> All products presented on this website are intended for scientific research purposes only (Research Use Only). They are not medicines and are not intended for diagnosis, treatment or prevention of diseases. The site administration is not responsible for any use of these substances outside laboratory conditions.
     </div>
 
     <button class="primary-btn" onclick="enterShop()">SHOP</button>
@@ -506,35 +547,36 @@ footer {
 <!-- ГЛАВНАЯ СТРАНИЦА -->
 <section id="home" class="screen">
   <header>
-    <div class="header-logo">DZD SHOP</div>
-    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+    <div class="header-left">
+      <div class="header-img-placeholder">
+        <img src="img.7777.jpg" alt="Logo" onerror="this.style.display='none'">
+      </div>
+      <div class="header-logo">DZD SHOP</div>
+    </div>
+    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">CONTACT MANAGER</a>
   </header>
 
   <main class="content">
-    <div class="section-label">01 / КАТАЛОГ</div>
-    <h1 class="page-title">Исследуйте.</h1>
-    <p class="subtitle">Тщательно подобранная коллекция. Качество в каждой детали.</p>
+    <div class="section-label">01 / CATALOG</div>
+    <h1 class="page-title">Discover.</h1>
+    <p class="subtitle">A curated collection. Quality in every detail.</p>
 
     <div class="category-list">
       <div class="category-item" onclick="openCategory('powders')">
-        <div>ПОРОШКИ</div>
-        <span>ОТКРЫТЬ ↗</span>
+        <div>POWDERS</div>
+        <span>OPEN ↗</span>
       </div>
       <div class="category-item" onclick="openCategory('vials')">
-        <div>ВИАЛЫ</div>
-        <span>ОТКРЫТЬ ↗</span>
+        <div>VIALS</div>
+        <span>OPEN ↗</span>
       </div>
       <div class="category-item" onclick="openCategory('pills')">
-        <div>ТАБЛЕТКИ</div>
-        <span>ОТКРЫТЬ ↗</span>
+        <div>PILLS</div>
+        <span>OPEN ↗</span>
       </div>
       <div class="category-item" onclick="openCategory('tubes')">
-        <div>ТЮБИКИ</div>
-        <span>ОТКРЫТЬ ↗</span>
-      </div>
-      <div class="category-item" onclick="openCategory('preorder')">
-        <div>ПОД ЗАКАЗ</div>
-        <span>ОТКРЫТЬ ↗</span>
+        <div>TUBES</div>
+        <span>OPEN ↗</span>
       </div>
     </div>
   </main>
@@ -575,33 +617,38 @@ footer {
 
     <div class="footer-inner">
       <div class="footer-block">
-        <div class="section-label">О НАС</div>
-        <h2>Наш подход.</h2>
-        <p>Мы предоставляем доступ к редким соединениям для исследовательских целей. Наш фокус — качество, конфиденциальность и надежная логистика.</p>
+        <div class="section-label">ABOUT</div>
+        <h2>Our approach.</h2>
+        <p>We provide access to rare compounds for research purposes. Our focus is on quality, confidentiality, and reliable logistics.</p>
       </div>
       <div class="footer-block">
-        <div class="section-label">ПОДДЕРЖКА</div>
-        <h2>Нужна помощь?</h2>
-        <p>Наша команда поддержки всегда на связи, чтобы ответить на ваши вопросы и помочь с выбором.</p>
-        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">НАПИСАТЬ В ПОДДЕРЖКУ ↗</a>
+        <div class="section-label">SUPPORT</div>
+        <h2>Need assistance?</h2>
+        <p>Our support team is always in touch to answer your questions and help with your choice.</p>
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">CONTACT SUPPORT ↗</a>
       </div>
     </div>
 
-    <div class="copyright">© 2026 DZD SHOP — ВСЕ ПРАВА ЗАЩИЩЕНЫ</div>
+    <div class="copyright">© 2026 DZD SHOP — ALL RIGHTS RESERVED</div>
   </footer>
 </section>
 
 <!-- СТРАНИЦА КАТЕГОРИИ -->
 <section id="category" class="screen">
   <header>
-    <div class="header-logo">DZD SHOP</div>
-    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+    <div class="header-left">
+      <div class="header-img-placeholder">
+        <img src="img.7777.jpg" alt="Logo" onerror="this.style.display='none'">
+      </div>
+      <div class="header-logo">DZD SHOP</div>
+    </div>
+    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">CONTACT MANAGER</a>
   </header>
 
   <main class="content">
-    <button class="back-btn" onclick="showScreen('home')">← НАЗАД В МАГАЗИН</button>
-    <div class="section-label">КОЛЛЕКЦИЯ</div>
-    <h1 class="page-title" id="categoryTitle">Товары</h1>
+    <button class="back-btn" onclick="showScreen('home')">← BACK TO SHOP</button>
+    <div class="section-label">COLLECTION</div>
+    <h1 class="page-title" id="categoryTitle">Products</h1>
 
     <div class="product-grid" id="productsGrid">
       <!-- Товары будут добавляться здесь через JS -->
@@ -611,15 +658,15 @@ footer {
   <footer>
     <div class="footer-inner">
       <div class="footer-block">
-        <div class="section-label">О НАС</div>
-        <h2>Наш подход.</h2>
-        <p>Мы предоставляем доступ к редким соединениям для исследовательских целей.</p>
+        <div class="section-label">ABOUT</div>
+        <h2>Our approach.</h2>
+        <p>We provide access to rare compounds for research purposes.</p>
       </div>
       <div class="footer-block">
-        <div class="section-label">ПОДДЕРЖКА</div>
-        <h2>Нужна помощь?</h2>
-        <p>Свяжитесь с нами по любым вопросам.</p>
-        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">НАПИСАТЬ В ПОДДЕРЖКУ ↗</a>
+        <div class="section-label">SUPPORT</div>
+        <h2>Need assistance?</h2>
+        <p>Contact us for any questions.</p>
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank">CONTACT SUPPORT ↗</a>
       </div>
     </div>
     <div class="copyright">© 2026 DZD SHOP</div>
@@ -629,45 +676,56 @@ footer {
 <!-- СТРАНИЦА ТОВАРА -->
 <section id="product" class="screen">
   <header>
-    <div class="header-logo">DZD SHOP</div>
-    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+    <div class="header-left">
+      <div class="header-img-placeholder">
+        <img src="img.7777.jpg" alt="Logo" onerror="this.style.display='none'">
+      </div>
+      <div class="header-logo">DZD SHOP</div>
+    </div>
+    <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank">CONTACT MANAGER</a>
   </header>
 
   <main class="content">
-    <button class="back-btn" onclick="showScreen('category')">← НАЗАД В КАТЕГОРИЮ</button>
+    <button class="back-btn" onclick="showScreen('category')">← BACK TO CATEGORY</button>
 
     <div class="product-detail">
       <div class="detail-info">
         <div class="section-label">DZD / 001</div>
-        <h1 id="detailName">ВПИШИ НАЗВАНИЕ</h1>
+        <h1 id="detailName">NAME</h1>
         <p class="detail-description" id="detailDescription">
-          ВПИШИ ОПИСАНИЕ
+          DESCRIPTION
         </p>
 
         <div class="detail-price-box">
-          <div class="meta-label">ЦЕНА</div>
-          <div class="price-value" id="detailPrice">ВПИШИ ЦЕНУ</div>
+          <div class="meta-label">PRICE</div>
+          <div class="price-value" id="detailPrice">PRICE</div>
         </div>
 
         <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
           <div>
             <div style="color:var(--text-muted);font-size:10px;letter-spacing:2px;margin-bottom:8px;">
-              ОБЪЕМ / РАЗМЕР
+              VOLUME / SIZE
             </div>
             <div id="detailVolume" style="color:var(--white);font-size:14px;">
-              ВПИШИ ОБЪЕМ
+              VOLUME
             </div>
           </div>
         </div>
 
         <div class="detail-actions">
             <a class="buy-btn" href="https://t.me/dzd_owner" target="_blank">
-              ПРИОБРЕСТИ ↗
-            </a>
-            <a class="reviews-btn" href="https://t.me/dzd_otzivi" target="_blank">
-              ОТЗЫВЫ ↗
+              BUY NOW ↗
             </a>
         </div>
+
+        <!-- БЛОК ОТЗЫВОВ -->
+        <div class="reviews-block" id="reviewsBlock" style="display:none;">
+            <h3>Customer Reviews</h3>
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Картинки отзывов будут добавляться здесь -->
+            </div>
+        </div>
+
       </div>
     </div>
   </main>
@@ -675,14 +733,14 @@ footer {
   <footer>
     <div class="footer-inner">
       <div class="footer-block">
-        <div class="section-label">О НАС</div>
+        <div class="section-label">ABOUT</div>
         <h2>DZD SHOP.</h2>
-        <p>ВПИШИ ОПИСАНИЕ.</p>
+        <p>DESCRIPTION.</p>
       </div>
       <div class="footer-block">
-        <div class="section-label">ПОДДЕРЖКА</div>
-        <h2>Мы здесь.</h2>
-        <p>Свяжитесь с нами, если нужна помощь.</p>
+        <div class="section-label">SUPPORT</div>
+        <h2>We are here.</h2>
+        <p>Contact us if you need help.</p>
         <a class="support-link" href="https://t.me/dzd_owner" target="_blank">@dzd_owner ↗</a>
       </div>
     </div>
@@ -694,87 +752,157 @@ footer {
 /* ДАННЫЕ ТОВАРОВ */
 const catalog = {
   powders: {
-    title: "ПОРОШКИ",
+    title: "POWDERS",
     items: [
-      { name: "Эрдафитиниб", desc: "Ингибитор FGFR для исследовательских целей.", variants: [{ vol: "200мг", price: "7 000 ₽" }, { vol: "500мг", price: "16 000 ₽" }, { vol: "1г", price: "30 000 ₽" }] },
-      { name: "Ky19382", desc: "Активатор Wnt-пути для стимуляции регенерации.", variants: [{ vol: "90мг", price: "12 000 ₽" }] },
-      { name: "Вориностат", desc: "Ингибитор HDAC, используется в исследованиях.", variants: [{ vol: "1г", price: "5 000 ₽" }] },
-      { name: "RU58841", desc: "Локальный антиандроген.", variants: [{ vol: "1г", price: "4 500 ₽" }] },
-      { name: "JXL-069", desc: "Исследовательское соединение.", variants: [{ vol: "50мг", price: "8 500 ₽" }] }
+      { 
+        name: "Erdafitinib", 
+        desc: "FGFR inhibitor for research purposes.", 
+        variants: [{ vol: "200mg", price: "7 000 ₽" }, { vol: "500mg", price: "16 000 ₽" }, { vol: "1g", price: "30 000 ₽" }],
+        reviewsCount: 12 
+      },
+      { 
+        name: "Ky19382", 
+        desc: "Wnt pathway activator for regeneration stimulation.", 
+        variants: [{ vol: "90mg", price: "12 000 ₽" }],
+        reviewsCount: 3 
+      },
+      { 
+        name: "Vorinostat", 
+        desc: "HDAC inhibitor used in research.", 
+        variants: [{ vol: "1g", price: "5 000 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "RU58841", 
+        desc: "Topical antiandrogen.", 
+        variants: [{ vol: "1g", price: "4 500 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "JXL-069", 
+        desc: "Research compound.", 
+        variants: [{ vol: "50mg", price: "8 500 ₽" }],
+        reviewsCount: 0 
+      }
     ]
   },
   vials: {
-    title: "ВИАЛЫ",
+    title: "VIALS",
     items: [
-      { name: "Абалопаратид", desc: "Аналог PTHrP для костной ткани.", variants: [{ vol: "5мг", price: "7 500 ₽" }] },
-      { name: "Ретатрутид", desc: "Тройной агонист для жиросжигания.", variants: [{ vol: "20мг", price: "8 000 ₽" }] },
-      { name: "GHK-Cu", desc: "Медный пептид для кожи и волос.", variants: [{ vol: "100мг", price: "3 000 ₽" }] },
-      { name: "BPC157+TB500", desc: "Комплекс для восстановления.", variants: [{ vol: "20мг", price: "4 500 ₽" }] },
-      { name: "PT141", desc: "Пептид для повышения либидо.", variants: [{ vol: "10мг", price: "2 500 ₽" }] }
+      { 
+        name: "Abaloparatide", 
+        desc: "PTHrP analog for bone tissue.", 
+        variants: [{ vol: "5mg", price: "7 500 ₽" }],
+        reviewsCount: 5 
+      },
+      { 
+        name: "Retatrutide", 
+        desc: "Triple agonist for fat burning.", 
+        variants: [{ vol: "20mg", price: "8 000 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "GHK-Cu", 
+        desc: "Copper peptide for skin and hair.", 
+        variants: [{ vol: "100mg", price: "3 000 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "BPC157+TB500", 
+        desc: "Recovery complex.", 
+        variants: [{ vol: "20mg", price: "4 500 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "PT141", 
+        desc: "Peptide for libido enhancement.", 
+        variants: [{ vol: "10mg", price: "2 500 ₽" }],
+        reviewsCount: 0 
+      },
+      // Добавлены товары из "COMING SOON" в нужные категории
+      { 
+        name: "Growth Hormone", 
+        desc: "Somatropin for growth and recovery.", 
+        variants: [{ vol: "360IU", price: "15 000 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "Bac Water", 
+        desc: "Bacteriostatic water for dilution.", 
+        variants: [{ vol: "10ml", price: "3 000 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "HCG", 
+        desc: "Gonadotropin for testosterone stimulation.", 
+        variants: [{ vol: "5000IU", price: "5 000 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "Ace-031", 
+        desc: "Peptide for bone growth.", 
+        variants: [{ vol: "1mg", price: "3 500 ₽" }],
+        reviewsCount: 0 
+      }
     ]
   },
   pills: {
-    title: "ТАБЛЕТКИ",
+    title: "PILLS",
     items: [
-      { name: "Севеламер", desc: "Фосфат-биндер.", variants: [{ vol: "800мг 100таб", price: "5 000 ₽" }] },
-      { name: "Экземестан", desc: "Ингибитор ароматазы.", variants: [{ vol: "25мг 100таб", price: "6 000 ₽" }] },
-      { name: "Анастрозол", desc: "Ингибитор ароматазы.", variants: [{ vol: "1мг 100таб", price: "4 000 ₽" }] },
-      { name: "Летрозол", desc: "Ингибитор ароматазы.", variants: [{ vol: "5мг 100таб", price: "7 000 ₽" }] }
+      { 
+        name: "Sevelamer", 
+        desc: "Phosphate binder.", 
+        variants: [{ vol: "800mg 100tab", price: "5 000 ₽" }],
+        reviewsCount: 2 
+      },
+      { 
+        name: "Exemestane", 
+        desc: "Aromatase inhibitor.", 
+        variants: [{ vol: "25mg 100tab", price: "6 000 ₽" }],
+        reviewsCount: 1 
+      },
+      { 
+        name: "Anastrozole", 
+        desc: "Aromatase inhibitor.", 
+        variants: [{ vol: "1mg 100tab", price: "4 000 ₽" }],
+        reviewsCount: 1 
+      },
+      { 
+        name: "Letrozole", 
+        desc: "Aromatase inhibitor.", 
+        variants: [{ vol: "5mg 100tab", price: "7 000 ₽" }],
+        reviewsCount: 0 
+      },
+      // Добавлено из "COMING SOON"
+      { 
+        name: "T3", 
+        desc: "Thyroid hormone for metabolism.", 
+        variants: [{ vol: "25mcg 120tab", price: "6 000 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "Metribolone", 
+        desc: "Steroid for dry mass gain.", 
+        variants: [{ vol: "50mg", price: "7 500 ₽" }],
+        reviewsCount: 0 
+      }
     ]
   },
   tubes: {
-    title: "ТЮБИКИ",
+    title: "TUBES",
     items: [
-      { name: "Третиноин крем", desc: "Ретиноид для кожи.", variants: [{ vol: "0.025%", price: "600 ₽" }] },
-      { name: "Гидрокортизон", desc: "Противовоспалительный крем.", variants: [{ vol: "1%", price: "300 ₽" }] }
-    ]
-  },
-  preorder: {
-    title: "ПОД ЗАКАЗ",
-    items: [
-      { name: "Гормон роста", desc: "Соматропин для роста и восстановления.", variants: [{ vol: "360ед", price: "15 000 ₽" }] },
-      { name: "Метриболон", desc: "Стероид для набора сухой массы.", variants: [{ vol: "50мг", price: "7 500 ₽" }] },
-      { name: "Бак вода", desc: "Бактериостатическая вода для разведения.", variants: [{ vol: "10мл", price: "3 000 ₽" }] },
-      { name: "ХГЧ", desc: "Гонадотропин для стимуляции тестостерона.", variants: [{ vol: "5000ед", price: "5 000 ₽" }] },
-      { name: "Т3", desc: "Гормон щитовидной железы для метаболизма.", variants: [{ vol: "25мкг 120таб", price: "6 000 ₽" }] },
-      { name: "Кленбутерол", desc: "Жиросжигатель.", variants: [{ vol: "40мкг 100таб", price: "5 000 ₽" }] },
-      { name: "Ace-031", desc: "Пептид для роста костей.", variants: [{ vol: "1мг", price: "3 500 ₽" }] },
-      { name: "Эрдафитиниб (таб)", desc: "Оригинальный препарат.", variants: [{ vol: "3мг 28таб", price: "29 000 ₽" }, { vol: "4мг 28таб", price: "31 000 ₽" }, { vol: "5мг 28таб", price: "33 000 ₽" }] },
-      { name: "Эрдафитиниб (порошок опт)", desc: "Для больших объемов.", variants: [{ vol: "1г (от 5г)", price: "10 000 ₽" }, { vol: "1г (от 10г)", price: "8 000 ₽" }, { vol: "1г (от 15г)", price: "6 000 ₽" }] },
-      { name: "Абалопаратид (опт)", desc: "Аналог PTHrP.", variants: [{ vol: "5мг×10виал", price: "60 000 ₽" }, { vol: "100мг", price: "80 000 ₽" }, { vol: "1г", price: "120 000 ₽" }] },
-      { name: "Млкл", desc: "Исследовательское соединение.", variants: [{ vol: "500мг 60капс", price: "5 000 ₽" }] },
-      { name: "RU58841 (опт)", desc: "Антиандроген.", variants: [{ vol: "10г", price: "25 000 ₽" }] },
-      { name: "Ky19382 (опт)", desc: "Активатор Wnt.", variants: [{ vol: "1г", price: "60 000 ₽" }] },
-      { name: "Меклозин", desc: "Антагонист FGFR3.", variants: [{ vol: "25мг 150таб", price: "11 000 ₽" }] },
-      { name: "Адамакс", desc: "Пептид.", variants: [{ vol: "10мг×10 виал", price: "32 000 ₽" }] },
-      { name: "igf1lr3", desc: "Инсулиноподобный фактор роста.", variants: [{ vol: "1мг×10 виал", price: "50 000 ₽" }] },
-      { name: "Гормон роста (опт)", desc: "Соматропин.", variants: [{ vol: "108ед×10 виал", price: "60 000 ₽" }] },
-      { name: "Ромосозумаб", desc: "Антитело для плотности костей.", variants: [{ vol: "2 шприца по 105мг", price: "40 000 ₽" }] },
-      { name: "Инфигратиниб", desc: "Ингибитор FGFR.", variants: [{ vol: "1г", price: "35 000 ₽" }] },
-      { name: "TYRA-300", desc: "Селективный ингибитор FGFR3.", variants: [{ vol: "1г", price: "125 000 ₽" }] },
-      { name: "LOXO-435", desc: "Селективный ингибитор FGFR3.", variants: [{ vol: "1г", price: "280 000 ₽" }] },
-      { name: "Восоритид", desc: "Аналог CNP.", variants: [{ vol: "1г", price: "145 000 ₽" }] },
-      { name: "Оданакатиб", desc: "Ингибитор катепсина К.", variants: [{ vol: "1г", price: "50 000 ₽" }] },
-      { name: "Пурморфамин", desc: "Агонист Smoothened.", variants: [{ vol: "1г", price: "50 000 ₽" }] },
-      { name: "Yoda2", desc: "Соединение для исследований.", variants: [{ vol: "1г", price: "42 000 ₽" }] },
-      { name: "TD198946", desc: "Исследовательское соединение.", variants: [{ vol: "1г", price: "164 000 ₽" }] },
-      { name: "WNT7B RTID", desc: "Стимулятор Wnt-пути.", variants: [{ vol: "1г", price: "140 000 ₽" }] },
-      { name: "CCN2", desc: "Фактор роста.", variants: [{ vol: "100мг", price: "60 000 000 ₽" }] },
-      { name: "CCN3", desc: "Фактор роста.", variants: [{ vol: "0,5мг", price: "600 000 ₽" }] },
-      { name: "Кордритузумаб", desc: "Экспериментальное антитело.", variants: [{ vol: "1г", price: "2 500 000 ₽" }] },
-      { name: "Tepp-46", desc: "Соединение для исследований.", variants: [{ vol: "1г", price: "60 000 ₽" }] },
-      { name: "Ace-031 (опт)", desc: "Пептид для роста костей.", variants: [{ vol: "1мг×10 виал", price: "22 000 ₽" }, { vol: "1г", price: "185 000 ₽" }] },
-      { name: "Yk-11", desc: "Стероидный модулятор.", variants: [{ vol: "100г", price: "60 000 ₽" }] },
-      { name: "Мартиностат", desc: "Ингибитор HDAC.", variants: [{ vol: "1г", price: "162 000 ₽" }] },
-      { name: "Риколиностат", desc: "Ингибитор HDAC.", variants: [{ vol: "1г", price: "55 000 ₽" }] },
-      { name: "DMOG", desc: "Стабилизатор HIF.", variants: [{ vol: "5г", price: "68 000 ₽" }] },
-      { name: "WAY-316606", desc: "Антагонист SFRP1.", variants: [{ vol: "1г", price: "30 000 ₽" }] },
-      { name: "WAY-262611", desc: "Соединение для исследований.", variants: [{ vol: "1г", price: "150 000 ₽" }] },
-      { name: "Картогенин", desc: "Активатор Wnt-пути.", variants: [{ vol: "1г", price: "25 000 ₽" }] },
-      { name: "SAG 21k", desc: "Агонист Smoothened.", variants: [{ vol: "1г", price: "220 000 ₽" }, { vol: "100мг", price: "68 000 ₽" }] },
-      { name: "Aqualax", desc: "Липолитик.", variants: [{ vol: "8мл×10 виал", price: "25 000 ₽" }] },
-      { name: "Lemon bottle", desc: "Липолитик.", variants: [{ vol: "10мл×10 виал", price: "25 000 ₽" }] },
-      { name: "Андрактим гель", desc: "Тестостероновый гель.", variants: [{ vol: "80г", price: "50 000 ₽" }] }
+      { 
+        name: "Tretinoin Cream", 
+        desc: "Retinoid for skin.", 
+        variants: [{ vol: "0.025%", price: "600 ₽" }],
+        reviewsCount: 0 
+      },
+      { 
+        name: "Hydrocortisone", 
+        desc: "Anti-inflammatory cream.", 
+        variants: [{ vol: "1%", price: "300 ₽" }],
+        reviewsCount: 0 
+      }
     ]
   }
 };
@@ -834,8 +962,7 @@ function renderCategory(catKey) {
         <h3>${item.name}</h3>
         <div class="price">от ${minPrice}</div>
         <div class="card-actions">
-            <button class="card-btn" onclick="event.stopPropagation(); openProductByName('${item.name}')">ПОДРОБНЕЕ</button>
-            <a class="card-btn reviews" href="https://t.me/dzd_otzivi" target="_blank" onclick="event.stopPropagation()">ОТЗЫВЫ</a>
+            <button class="card-btn" onclick="event.stopPropagation(); openProductByName('${item.name}')">DETAILS</button>
         </div>
       </div>
     `;
@@ -864,10 +991,45 @@ function openProduct(item) {
   document.getElementById('detailPrice').textContent = priceStr;
   document.getElementById('detailVolume').textContent = volStr;
   
+  // Рендер отзывов
+  const reviewsBlock = document.getElementById('reviewsBlock');
+  const reviewsGrid = document.getElementById('reviewsGrid');
+  
+  if (item.reviewsCount && item.reviewsCount > 0) {
+    reviewsBlock.style.display = 'block';
+    reviewsGrid.innerHTML = '';
+    
+    // Картинки для конкретных товаров
+    let images = [];
+    if (item.name === 'Erdafitinib') {
+        images = ['img.1001.jpeg', 'img.1002.jpeg', 'img.1003.jpeg', 'img.1004.jpeg', 'img.1005.jpeg', 'img.1006.jpeg', 'img.1007.jpeg', 'img.1008.jpeg', 'img.1009.jpeg', 'img.1010.jpeg', 'img.1011.jpeg', 'img.1012.jpeg'];
+    } else if (item.name === 'Ky19382') {
+        images = ['img.2001.jpeg', 'img.2002.jpeg', 'img.2003.jpeg'];
+    } else if (item.name === 'Abaloparatide') {
+        images = ['img.3001.jpeg', 'img.3002.jpeg', 'img.3003.jpeg', 'img.3004.jpeg', 'img.3005.jpeg'];
+    } else if (item.name === 'Sevelamer') {
+        images = ['img.4001.jpeg', 'img.4002.jpeg'];
+    } else if (item.name === 'Exemestane') {
+        images = ['img.5001.jpeg'];
+    } else if (item.name === 'Anastrozole') {
+        images = ['img.6001.jpeg'];
+    }
+
+    images.forEach(imgSrc => {
+        const frame = document.createElement('div');
+        frame.className = 'review-img-frame';
+        frame.innerHTML = `<img src="${imgSrc}" alt="Review" onerror="this.style.display='none'">`;
+        reviewsGrid.appendChild(frame);
+    });
+    
+  } else {
+    reviewsBlock.style.display = 'none';
+  }
+  
   showScreen('product');
 }
 
-// Вспомогательная функция для кнопки "ПОДРОБНЕЕ" (чтобы не открывать карточку при клике на кнопку отзывов)
+// Вспомогательная функция для кнопки "DETAILS"
 function openProductByName(name) {
     let found = null;
     Object.values(catalog).forEach(cat => {
@@ -880,4 +1042,3 @@ function openProductByName(name) {
 
 </body>
 </html>
-```
