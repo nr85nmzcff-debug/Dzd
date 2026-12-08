@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -224,6 +223,39 @@ header {
   background: var(--white);
   color: var(--bg);
 }
+
+.cart-btn {
+  position: relative;
+  border: 1px solid var(--white);
+  color: var(--white);
+  background: transparent;
+  padding: 10px 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+  text-transform: uppercase;
+}
+.cart-btn:hover {
+  background: var(--white);
+  color: var(--bg);
+}
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #d33;
+  color: #fff;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  font-weight: 700;
+}
+
 .content {
   max-width: 1080px;
   margin: auto;
@@ -407,6 +439,7 @@ h1, h2, h3 {
   flex: 1;
   text-transform: uppercase;
   font-weight: 600;
+  cursor: pointer;
 }
 .buy-btn:hover {
   background: transparent;
@@ -444,6 +477,138 @@ h1, h2, h3 {
     display: block;
     aspect-ratio: 515 / 790;
     object-fit: cover;
+}
+
+.cart-empty {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 40px 0;
+  border: 1px dashed var(--border);
+  margin-top: 30px;
+}
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+.cart-item-info { flex: 1; }
+.cart-item-name {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.cart-item-meta {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+.cart-item-price {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cart-remove {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+.cart-remove:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+.cart-total {
+  margin-top: 25px;
+  padding: 20px;
+  border: 1px solid var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel2);
+}
+.cart-total-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.cart-total-value {
+  font-size: 24px;
+  color: var(--white);
+  font-weight: 700;
+}
+
+.checkout-form {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-field label {
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.form-field input {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: .2s;
+}
+.form-field input:focus {
+  border-color: var(--white);
+}
+.form-field.error input {
+  border-color: #d33;
+}
+.form-error {
+  color: #d33;
+  font-size: 11px;
+  min-height: 14px;
+}
+.checkout-submit {
+  margin-top: 10px;
+  padding: 16px;
+  background: var(--white);
+  color: var(--bg);
+  border: 1px solid var(--white);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: .3s;
+}
+.checkout-submit:hover {
+  background: transparent;
+  color: var(--white);
 }
 
 footer {
@@ -490,6 +655,24 @@ footer {
   text-transform: uppercase;
 }
 .support-link:hover {
+  background: var(--white);
+  color: var(--bg);
+}
+
+.channel-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 40px;
+  background: transparent;
+  border: 1px solid var(--white);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+.channel-btn:hover {
   background: var(--white);
   color: var(--bg);
 }
@@ -554,12 +737,13 @@ footer {
 
 @media(max-width: 700px) {
   .footer-3d-object { transform: scale(.7); transform-origin: top center; margin-bottom: -80px;}
-  header { padding: 0 22px;}
+  header { padding: 0 22px; flex-wrap: wrap; height: auto; min-height: 78px; gap: 10px; }
   .content { padding: 60px 22px;}
   .product-detail { grid-template-columns: 1fr; gap: 30px;}
   .category-item { font-size: 16px; padding: 15px 20px;}
   .contact-manager-btn { padding: 9px 10px; font-size: 8px; letter-spacing: 1px;}
   .detail-actions { flex-direction: column; }
+  .cart-item { flex-wrap: wrap; }
 }
 @media(max-width: 420px) {
   .footer-3d-object { transform: scale(.6); margin-bottom: -150px;}
@@ -602,6 +786,10 @@ footer {
         <button type="button" class="langRuBtn" onclick="setLang('ru')">RU</button>
         <button type="button" class="langEnBtn" onclick="setLang('en')">EN</button>
       </div>
+      <button type="button" class="cart-btn" onclick="showScreen('cart')">
+        <span data-i18n="header.cart">КОРЗИНА</span>
+        <span class="cart-count" id="cartCount1">0</span>
+      </button>
       <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank" data-i18n="header.contact">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
     </div>
   </header>
@@ -677,6 +865,12 @@ footer {
         <p data-i18n="footer.supportText">Наша команда поддержки всегда на связи, чтобы ответить на ваши вопросы и помочь с выбором.</p>
         <a class="support-link" href="https://t.me/dzd_owner" target="_blank" data-i18n="footer.supportBtn">НАПИСАТЬ В ПОДДЕРЖКУ ↗</a>
       </div>
+      <div class="footer-block">
+        <div class="section-label" data-i18n="footer.channelLabel">КАНАЛ</div>
+        <h2 data-i18n="footer.channelTitle">Наш Telegram-канал.</h2>
+        <p data-i18n="footer.channelText">Следите за новостями, поступлениями и акциями магазина.</p>
+        <a class="channel-btn" href="https://t.me/dzd_shop2" target="_blank" data-i18n="footer.channelBtn">TELEGRAM CHANNEL ↗</a>
+      </div>
     </div>
 
     <div class="copyright" data-i18n="footer.copyright">© 2026 DZD SHOP — ВСЕ ПРАВА ЗАЩИЩЕНЫ</div>
@@ -696,6 +890,10 @@ footer {
         <button type="button" class="langRuBtn" onclick="setLang('ru')">RU</button>
         <button type="button" class="langEnBtn" onclick="setLang('en')">EN</button>
       </div>
+      <button type="button" class="cart-btn" onclick="showScreen('cart')">
+        <span data-i18n="header.cart">КОРЗИНА</span>
+        <span class="cart-count" id="cartCount2">0</span>
+      </button>
       <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank" data-i18n="header.contact">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
     </div>
   </header>
@@ -740,6 +938,10 @@ footer {
         <button type="button" class="langRuBtn" onclick="setLang('ru')">RU</button>
         <button type="button" class="langEnBtn" onclick="setLang('en')">EN</button>
       </div>
+      <button type="button" class="cart-btn" onclick="showScreen('cart')">
+        <span data-i18n="header.cart">КОРЗИНА</span>
+        <span class="cart-count" id="cartCount3">0</span>
+      </button>
       <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank" data-i18n="header.contact">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
     </div>
   </header>
@@ -772,9 +974,9 @@ footer {
         </div>
 
         <div class="detail-actions">
-            <a class="buy-btn" href="https://t.me/dzd_owner" target="_blank" data-i18n="product.buy">
-              КУПИТЬ ↗
-            </a>
+            <button class="buy-btn" onclick="addCurrentToCart()" data-i18n="product.addToCart">
+              В КОРЗИНУ
+            </button>
         </div>
 
         <div class="reviews-block" id="reviewsBlock" style="display:none;">
@@ -805,13 +1007,92 @@ footer {
   </footer>
 </section>
 
+<section id="cart" class="screen">
+  <header>
+    <div class="header-left">
+      <div class="header-img-placeholder">
+        <img src="Skull.png" alt="Logo" onerror="this.style.display='none'">
+      </div>
+      <div class="header-logo">DZD SHOP</div>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch header-lang-switch">
+        <button type="button" class="langRuBtn" onclick="setLang('ru')">RU</button>
+        <button type="button" class="langEnBtn" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="contact-manager-btn" href="https://t.me/dzd_owner" target="_blank" data-i18n="header.contact">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a>
+    </div>
+  </header>
+
+  <main class="content">
+    <button class="back-btn" onclick="showScreen('home')" data-i18n="back.shop">← НАЗАД В МАГАЗИН</button>
+    <div class="section-label" data-i18n="cart.label">02 / КОРЗИНА</div>
+    <h1 class="page-title" data-i18n="cart.title">Корзина.</h1>
+
+    <div id="cartEmpty" class="cart-empty" data-i18n="cart.empty">Корзина пуста.</div>
+
+    <div id="cartContent" style="display:none;">
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="cart-total">
+        <span class="cart-total-label" data-i18n="cart.total">ИТОГО</span>
+        <span class="cart-total-value" id="cartTotalValue">0</span>
+      </div>
+
+      <div class="checkout-form">
+        <div class="form-field" id="fieldName">
+          <label data-i18n="cart.fio">ФИО</label>
+          <input type="text" id="inputName" placeholder="">
+          <div class="form-error" id="errName"></div>
+        </div>
+        <div class="form-field" id="fieldCity">
+          <label data-i18n="cart.city">ГОРОД</label>
+          <input type="text" id="inputCity" placeholder="">
+          <div class="form-error" id="errCity"></div>
+        </div>
+        <div class="form-field" id="fieldAddress">
+          <label data-i18n="cart.address">АДРЕС ДОСТАВКИ / ПВЗ</label>
+          <input type="text" id="inputAddress" placeholder="">
+          <div class="form-error" id="errAddress"></div>
+        </div>
+        <div class="form-field" id="fieldPhone">
+          <label data-i18n="cart.phone">ТЕЛЕФОН ПОЛУЧАТЕЛЯ</label>
+          <input type="tel" id="inputPhone" placeholder="+7...">
+          <div class="form-error" id="errPhone"></div>
+        </div>
+
+        <button class="checkout-submit" onclick="submitOrder()" data-i18n="cart.submit">
+          ОФОРМИТЬ ЗАКАЗ
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-block">
+        <div class="section-label" data-i18n="footer.about">О НАС</div>
+        <h2 data-i18n="footer.aboutTitle">Наш подход.</h2>
+        <p data-i18n="footer.aboutTextShort">Мы предоставляем доступ к редким соединениям для научных исследований.</p>
+      </div>
+      <div class="footer-block">
+        <div class="section-label" data-i18n="footer.support">ПОДДЕРЖКА</div>
+        <h2 data-i18n="footer.supportTitle">Нужна помощь?</h2>
+        <p data-i18n="footer.supportTextShort">Свяжитесь с нами по любым вопросам.</p>
+        <a class="support-link" href="https://t.me/dzd_owner" target="_blank" data-i18n="footer.supportBtn">НАПИСАТЬ В ПОДДЕРЖКУ ↗</a>
+      </div>
+    </div>
+    <div class="copyright" data-i18n="footer.copyrightShort">© 2026 DZD SHOP</div>
+  </footer>
+</section>
+
 <script>
 const catalog = {
   powders: {
     title: { ru: "ПОРОШКИ", en: "POWDERS" },
     items: [
       {
-        name: "Erdafitinib",
+        name: { ru: "Эрдафитиниб", en: "Erdafitinib" },
         desc: {
           ru: "Ингибитор FGFR для научных исследований.",
           en: "FGFR inhibitor for research purposes."
@@ -820,7 +1101,7 @@ const catalog = {
         reviewsCount: 12
       },
       {
-        name: "Ky19382",
+        name: { ru: "Ки19382", en: "Ky19382" },
         desc: {
           ru: "Активатор Wnt-пути для стимуляции регенерации.",
           en: "Wnt pathway activator for regeneration stimulation."
@@ -829,7 +1110,7 @@ const catalog = {
         reviewsCount: 3
       },
       {
-        name: "Vorinostat",
+        name: { ru: "Вориностат", en: "Vorinostat" },
         desc: {
           ru: "Ингибитор HDAC, используется в исследованиях.",
           en: "HDAC inhibitor used in research."
@@ -838,7 +1119,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "RU58841",
+        name: { ru: "РУ58841", en: "RU58841" },
         desc: {
           ru: "Топический антиандроген.",
           en: "Topical antiandrogen."
@@ -847,7 +1128,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "JXL-069",
+        name: { ru: "ДЖИКСЭЛ-069", en: "JXL-069" },
         desc: {
           ru: "Исследуемое соединение.",
           en: "Research compound."
@@ -861,7 +1142,7 @@ const catalog = {
     title: { ru: "ФЛАКОНЫ", en: "VIALS" },
     items: [
       {
-        name: "Abaloparatide",
+        name: { ru: "Абалопаратид", en: "Abaloparatide" },
         desc: {
           ru: "Аналог PTHrP для костной ткани.",
           en: "PTHrP analog for bone tissue."
@@ -870,7 +1151,7 @@ const catalog = {
         reviewsCount: 5
       },
       {
-        name: "Retatrutide",
+        name: { ru: "Ретатрутид", en: "Retatrutide" },
         desc: {
           ru: "Тройной агонист для жиросжигания.",
           en: "Triple agonist for fat burning."
@@ -879,7 +1160,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "GHK-Cu",
+        name: { ru: "ГХК-Ку", en: "GHK-Cu" },
         desc: {
           ru: "Медный пептид для кожи и волос.",
           en: "Copper peptide for skin and hair."
@@ -888,7 +1169,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "BPC157+TB500",
+        name: { ru: "БПК157+ТБ500", en: "BPC157+TB500" },
         desc: {
           ru: "Восстановительный комплекс.",
           en: "Recovery complex."
@@ -897,7 +1178,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "PT141",
+        name: { ru: "ПТ141", en: "PT141" },
         desc: {
           ru: "Пептид для повышения либидо.",
           en: "Peptide for libido enhancement."
@@ -906,7 +1187,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "Growth Hormone",
+        name: { ru: "Гормон роста", en: "Growth Hormone" },
         desc: {
           ru: "Соматропин для роста и восстановления.",
           en: "Somatropin for growth and recovery."
@@ -915,7 +1196,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "Bac Water",
+        name: { ru: "Бактериостатическая вода", en: "Bac Water" },
         desc: {
           ru: "Бактериостатическая вода для разведения.",
           en: "Bacteriostatic water for dilution."
@@ -924,7 +1205,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "HCG",
+        name: { ru: "ХГЧ", en: "HCG" },
         desc: {
           ru: "Гонадотропин для стимуляции тестостерона.",
           en: "Gonadotropin for testosterone stimulation."
@@ -933,7 +1214,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "Ace-031",
+        name: { ru: "Эйс-031", en: "Ace-031" },
         desc: {
           ru: "Пептид для роста костей.",
           en: "Peptide for bone growth."
@@ -942,7 +1223,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "Metribolone",
+        name: { ru: "Метриболон", en: "Metribolone" },
         desc: {
           ru: "Стероид для набора сухой массы.",
           en: "Steroid for dry mass gain."
@@ -956,7 +1237,7 @@ const catalog = {
     title: { ru: "ТАБЛЕТКИ", en: "PILLS" },
     items: [
       {
-        name: "Sevelamer",
+        name: { ru: "Севеламер", en: "Sevelamer" },
         desc: {
           ru: "Связыватель фосфатов.",
           en: "Phosphate binder."
@@ -965,7 +1246,7 @@ const catalog = {
         reviewsCount: 2
       },
       {
-        name: "Exemestane",
+        name: { ru: "Эксеместан", en: "Exemestane" },
         desc: {
           ru: "Ингибитор ароматазы.",
           en: "Aromatase inhibitor."
@@ -974,7 +1255,7 @@ const catalog = {
         reviewsCount: 1
       },
       {
-        name: "Anastrozole",
+        name: { ru: "Анастрозол", en: "Anastrozole" },
         desc: {
           ru: "Ингибитор ароматазы.",
           en: "Aromatase inhibitor."
@@ -983,7 +1264,7 @@ const catalog = {
         reviewsCount: 1
       },
       {
-        name: "Letrozole",
+        name: { ru: "Летрозол", en: "Letrozole" },
         desc: {
           ru: "Ингибитор ароматазы.",
           en: "Aromatase inhibitor."
@@ -992,7 +1273,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "T3",
+        name: { ru: "Т3", en: "T3" },
         desc: {
           ru: "Гормон щитовидной железы для метаболизма.",
           en: "Thyroid hormone for metabolism."
@@ -1006,7 +1287,7 @@ const catalog = {
     title: { ru: "ТЮБИКИ", en: "TUBES" },
     items: [
       {
-        name: "Tretinoin Cream",
+        name: { ru: "Крем с третиноином", en: "Tretinoin Cream" },
         desc: {
           ru: "Ретиноид для кожи.",
           en: "Retinoid for skin."
@@ -1015,7 +1296,7 @@ const catalog = {
         reviewsCount: 0
       },
       {
-        name: "Hydrocortisone",
+        name: { ru: "Гидрокортизон", en: "Hydrocortisone" },
         desc: {
           ru: "Противовоспалительный крем.",
           en: "Anti-inflammatory cream."
@@ -1042,12 +1323,17 @@ function formatPrice(rub) {
   return '$' + rounded.toLocaleString('en-US');
 }
 
+function productName(item) {
+  return item.name[currentLang] || item.name.ru || item.name.en;
+}
+
 const i18n = {
   ru: {
     'intro.eyebrow': 'ЭКСКЛЮЗИВНАЯ КОЛЛЕКЦИЯ',
     'intro.disclaimer': '<strong>ОТКАЗ ОТ ОТВЕТСТВЕННОСТИ:</strong> Все продукты, представленные на этом сайте, предназначены исключительно для научных исследований (Research Use Only). Они не являются лекарствами и не предназначены для диагностики, лечения или профилактики заболеваний. Администрация сайта не несёт ответственности за любое использование этих веществ вне лабораторных условий.',
     'intro.shop': 'МАГАЗИН',
     'header.contact': 'СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ',
+    'header.cart': 'КОРЗИНА',
     'home.label': '01 / КАТАЛОГ',
     'home.title': 'Открой.',
     'home.subtitle': 'Тщательно подобранная коллекция. Качество в каждой детали.',
@@ -1063,9 +1349,24 @@ const i18n = {
     'product.price': 'ЦЕНА',
     'product.volume': 'ОБЪЁМ / РАЗМЕР',
     'product.buy': 'КУПИТЬ ↗',
+    'product.addToCart': 'В КОРЗИНУ',
     'product.reviews': 'Отзывы покупателей',
     'card.from': 'от',
     'card.details': 'ПОДРОБНЕЕ',
+    'cart.label': '02 / КОРЗИНА',
+    'cart.title': 'Корзина.',
+    'cart.empty': 'Корзина пуста.',
+    'cart.total': 'ИТОГО',
+    'cart.remove': 'УДАЛИТЬ',
+    'cart.fio': 'ФИО',
+    'cart.city': 'ГОРОД',
+    'cart.address': 'АДРЕС ДОСТАВКИ / ПВЗ',
+    'cart.phone': 'ТЕЛЕФОН ПОЛУЧАТЕЛЯ',
+    'cart.submit': 'ОФОРМИТЬ ЗАКАЗ',
+    'err.name': 'Введите корректное ФИО (минимум 2 слова).',
+    'err.city': 'Введите город.',
+    'err.address': 'Введите адрес доставки / ПВЗ (улица, дом, отделение).',
+    'err.phone': 'Введите корректный номер телефона (минимум 10 цифр).',
     'footer.about': 'О НАС',
     'footer.aboutTitle': 'Наш подход.',
     'footer.aboutText': 'Мы предоставляем доступ к редким соединениям для научных исследований. Наш фокус — качество, конфиденциальность и надёжная логистика.',
@@ -1075,6 +1376,10 @@ const i18n = {
     'footer.supportText': 'Наша команда поддержки всегда на связи, чтобы ответить на ваши вопросы и помочь с выбором.',
     'footer.supportTextShort': 'Свяжитесь с нами по любым вопросам.',
     'footer.supportBtn': 'НАПИСАТЬ В ПОДДЕРЖКУ ↗',
+    'footer.channelLabel': 'КАНАЛ',
+    'footer.channelTitle': 'Наш Telegram-канал.',
+    'footer.channelText': 'Следите за новостями, поступлениями и акциями магазина.',
+    'footer.channelBtn': 'TELEGRAM CHANNEL ↗',
     'footer.copyright': '© 2026 DZD SHOP — ВСЕ ПРАВА ЗАЩИЩЕНЫ',
     'footer.copyrightShort': '© 2026 DZD SHOP',
     'footer.productAbout': 'Описание.',
@@ -1086,6 +1391,7 @@ const i18n = {
     'intro.disclaimer': '<strong>DISCLAIMER:</strong> All products presented on this website are intended for scientific research purposes only (Research Use Only). They are not medicines and are not intended for diagnosis, treatment or prevention of diseases. The site administration is not responsible for any use of these substances outside laboratory conditions.',
     'intro.shop': 'SHOP',
     'header.contact': 'CONTACT MANAGER',
+    'header.cart': 'CART',
     'home.label': '01 / CATALOG',
     'home.title': 'Discover.',
     'home.subtitle': 'A curated collection. Quality in every detail.',
@@ -1101,9 +1407,24 @@ const i18n = {
     'product.price': 'PRICE',
     'product.volume': 'VOLUME / SIZE',
     'product.buy': 'BUY NOW ↗',
+    'product.addToCart': 'ADD TO CART',
     'product.reviews': 'Customer Reviews',
     'card.from': 'from',
     'card.details': 'DETAILS',
+    'cart.label': '02 / CART',
+    'cart.title': 'Cart.',
+    'cart.empty': 'Cart is empty.',
+    'cart.total': 'TOTAL',
+    'cart.remove': 'REMOVE',
+    'cart.fio': 'FULL NAME',
+    'cart.city': 'CITY',
+    'cart.address': 'DELIVERY ADDRESS / PICKUP POINT',
+    'cart.phone': 'RECIPIENT PHONE',
+    'cart.submit': 'PLACE ORDER',
+    'err.name': 'Enter a valid full name (at least 2 words).',
+    'err.city': 'Enter a city.',
+    'err.address': 'Enter a delivery address / pickup point (street, house, branch).',
+    'err.phone': 'Enter a valid phone number (at least 10 digits).',
     'footer.about': 'ABOUT',
     'footer.aboutTitle': 'Our approach.',
     'footer.aboutText': 'We provide access to rare compounds for research purposes. Our focus is on quality, confidentiality, and reliable logistics.',
@@ -1113,6 +1434,10 @@ const i18n = {
     'footer.supportText': 'Our support team is always in touch to answer your questions and help with your choice.',
     'footer.supportTextShort': 'Contact us for any questions.',
     'footer.supportBtn': 'CONTACT SUPPORT ↗',
+    'footer.channelLabel': 'CHANNEL',
+    'footer.channelTitle': 'Our Telegram channel.',
+    'footer.channelText': 'Follow the news, drops and store promotions.',
+    'footer.channelBtn': 'TELEGRAM CHANNEL ↗',
     'footer.copyright': '© 2026 DZD SHOP — ALL RIGHTS RESERVED',
     'footer.copyrightShort': '© 2026 DZD SHOP',
     'footer.productAbout': 'DESCRIPTION.',
@@ -1125,6 +1450,152 @@ function t(key) {
   return (i18n[currentLang] && i18n[currentLang][key]) || key;
 }
 
+/* ===== КОРЗИНА ===== */
+let cart = [];
+
+function updateCartCount() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  ['cartCount1','cartCount2','cartCount3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = count;
+  });
+}
+
+function addCurrentToCart() {
+  if (!currentProduct) return;
+  const v = currentProduct.variants[0];
+  const nameKey = productName(currentProduct);
+  const existing = cart.find(i => i.nameKey === nameKey && i.vol === v.vol && i.rub === v.rub);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      nameKey: nameKey,
+      nameRu: currentProduct.name.ru,
+      nameEn: currentProduct.name.en,
+      vol: v.vol,
+      rub: v.rub,
+      qty: 1
+    });
+  }
+  updateCartCount();
+  renderCart();
+  showScreen('cart');
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartCount();
+  renderCart();
+}
+
+function renderCart() {
+  const empty = document.getElementById('cartEmpty');
+  const content = document.getElementById('cartContent');
+  const list = document.getElementById('cartList');
+  const totalEl = document.getElementById('cartTotalValue');
+
+  if (cart.length === 0) {
+    empty.style.display = 'block';
+    content.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  content.style.display = 'block';
+
+  list.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, idx) => {
+    total += item.rub * item.qty;
+    const displayName = currentLang === 'ru' ? item.nameRu : item.nameEn;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <div class="cart-item-info">
+        <div class="cart-item-name">${displayName}</div>
+        <div class="cart-item-meta">${item.vol} × ${item.qty}</div>
+      </div>
+      <div class="cart-item-price">${formatPrice(item.rub * item.qty)}</div>
+      <button class="cart-remove" onclick="removeFromCart(${idx})">${t('cart.remove')}</button>
+    `;
+    list.appendChild(row);
+  });
+
+  totalEl.textContent = formatPrice(total);
+}
+
+/* ===== ВАЛИДАЦИЯ И ОТПРАВКА ===== */
+function setFieldError(fieldId, errId, msg) {
+  document.getElementById(fieldId).classList.add('error');
+  document.getElementById(errId).textContent = msg || '';
+}
+function clearFieldError(fieldId, errId) {
+  document.getElementById(fieldId).classList.remove('error');
+  document.getElementById(errId).textContent = '';
+}
+
+function submitOrder() {
+  const name = document.getElementById('inputName').value.trim();
+  const city = document.getElementById('inputCity').value.trim();
+  const address = document.getElementById('inputAddress').value.trim();
+  const phone = document.getElementById('inputPhone').value.trim();
+
+  let ok = true;
+
+  if (!/^[А-Яа-яЁёA-Za-z\s\-]{3,}$/.test(name) || name.split(/\s+/).length < 2) {
+    setFieldError('fieldName', 'errName', t('err.name'));
+    ok = false;
+  } else {
+    clearFieldError('fieldName', 'errName');
+  }
+
+  if (city.length < 2) {
+    setFieldError('fieldCity', 'errCity', t('err.city'));
+    ok = false;
+  } else {
+    clearFieldError('fieldCity', 'errCity');
+  }
+
+  if (address.length < 5) {
+    setFieldError('fieldAddress', 'errAddress', t('err.address'));
+    ok = false;
+  } else {
+    clearFieldError('fieldAddress', 'errAddress');
+  }
+
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10) {
+    setFieldError('fieldPhone', 'errPhone', t('err.phone'));
+    ok = false;
+  } else {
+    clearFieldError('fieldPhone', 'errPhone');
+  }
+
+  if (!ok) return;
+
+  const lines = [];
+  lines.push(currentLang === 'ru' ? '🛒 НОВЫЙ ЗАКАЗ' : '🛒 NEW ORDER');
+  lines.push('');
+  lines.push((currentLang === 'ru' ? 'ФИО: ' : 'Full name: ') + name);
+  lines.push((currentLang === 'ru' ? 'Город: ' : 'City: ') + city);
+  lines.push((currentLang === 'ru' ? 'Адрес доставки / ПВЗ: ' : 'Delivery address / Pickup point: ') + address);
+  lines.push((currentLang === 'ru' ? 'Телефон: ' : 'Phone: ') + phone);
+  lines.push('');
+  lines.push(currentLang === 'ru' ? 'ТОВАРЫ:' : 'ITEMS:');
+  cart.forEach(i => {
+    const displayName = currentLang === 'ru' ? i.nameRu : i.nameEn;
+    lines.push(`• ${displayName} — ${i.vol} × ${i.qty} — ${formatPrice(i.rub * i.qty)}`);
+  });
+  lines.push('');
+  const total = cart.reduce((s, i) => s + i.rub * i.qty, 0);
+  lines.push((currentLang === 'ru' ? 'ИТОГО: ' : 'TOTAL: ') + formatPrice(total));
+
+  const text = encodeURIComponent(lines.join('\n'));
+  window.open('https://t.me/dzd_owner?text=' + text, '_blank');
+}
+
+/* ===== ЯЗЫК ===== */
 function applyLang() {
   document.documentElement.lang = currentLang;
 
@@ -1149,6 +1620,8 @@ function applyLang() {
   if (currentProduct && document.getElementById('product').classList.contains('active')) {
     renderProductDetail(currentProduct);
   }
+
+  renderCart();
 }
 
 function setLang(lang) {
@@ -1177,6 +1650,9 @@ function showScreen(id) {
   if (id === 'category' && currentCategory) {
     renderCategory(currentCategory);
   }
+  if (id === 'cart') {
+    renderCart();
+  }
 }
 
 function openCategory(catKey) {
@@ -1202,10 +1678,10 @@ function renderCategory(catKey) {
 
     card.innerHTML = `
       <div class="product-card-info">
-        <h3>${item.name}</h3>
+        <h3>${productName(item)}</h3>
         <div class="price">${fromLabel} ${minPrice}</div>
         <div class="card-actions">
-            <button class="card-btn" onclick="event.stopPropagation(); openProductByName('${item.name}')">${detailsLabel}</button>
+            <button class="card-btn" onclick="event.stopPropagation(); openProductByName('${item.name.en}')">${detailsLabel}</button>
         </div>
       </div>
     `;
@@ -1222,7 +1698,7 @@ function openProduct(item) {
 }
 
 function renderProductDetail(item) {
-  document.getElementById('detailName').textContent = item.name;
+  document.getElementById('detailName').textContent = productName(item);
   document.getElementById('detailDescription').textContent = item.desc[currentLang];
 
   let priceStr = '';
@@ -1244,17 +1720,17 @@ function renderProductDetail(item) {
     reviewsGrid.innerHTML = '';
 
     let images = [];
-    if (item.name === 'Erdafitinib') {
+    if (item.name.en === 'Erdafitinib') {
         images = ['img.1001.jpg', 'img.1002.jpg', 'img.1003.jpg', 'img.1004.jpg', 'img.1005.jpg', 'img.1006.jpg', 'img.1007.jpg', 'img.1008.jpg', 'img.1009.jpg', 'img.1010.jpg', 'img.1011.jpg', 'img.1012.jpg'];
-    } else if (item.name === 'Ky19382') {
+    } else if (item.name.en === 'Ky19382') {
         images = ['img.2001.jpg', 'img.2002.jpg', 'img.2003.jpg'];
-    } else if (item.name === 'Abaloparatide') {
+    } else if (item.name.en === 'Abaloparatide') {
         images = ['img.3001.jpg', 'img.3002.jpg', 'img.3003.jpg', 'img.3004.jpg', 'img.3005.jpg'];
-    } else if (item.name === 'Sevelamer') {
+    } else if (item.name.en === 'Sevelamer') {
         images = ['img.4001.jpg', 'img.4002.jpg'];
-    } else if (item.name === 'Exemestane') {
+    } else if (item.name.en === 'Exemestane') {
         images = ['img.5001.jpg'];
-    } else if (item.name === 'Anastrozole') {
+    } else if (item.name.en === 'Anastrozole') {
         images = ['img.6001.jpg'];
     }
 
@@ -1270,18 +1746,18 @@ function renderProductDetail(item) {
   }
 }
 
-function openProductByName(name) {
+function openProductByName(nameEn) {
     let found = null;
     Object.values(catalog).forEach(cat => {
-        const item = cat.items.find(i => i.name === name);
+        const item = cat.items.find(i => i.name.en === nameEn);
         if (item) found = item;
     });
     if (found) openProduct(found);
 }
 
 applyLang();
+updateCartCount();
 </script>
 
 </body>
 </html>
-```
